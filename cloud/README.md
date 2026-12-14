@@ -93,9 +93,25 @@ Do not silently switch to paid hosting or change model weights/feature basis.
 - Type checks pass for the Cloud entry/setup and backend.
 
 Evidence is in `../docs/validation/filmslate-community-cloud-windows.json`.
+An additional **genuine cold-start check** used a separate fresh checkout with
+neither model target nor text cache present. It downloaded and installed both
+targets, recovered/verified the 15,170-row text basis, and passed included Cannes
+and uploaded-CSV scoring/optimization in the actual browser. First controls took
+160.13 seconds; the full cold test peaked at 580.57 MiB summed Windows RSS.
+Initialization occurred once across browser reruns. The managed UI packages were
+already installed, matching the host's build/install phase before app execution.
+All 21 prediction rows/statuses were compared to the original parallel run;
+differences were zero for box office/risk and at floating-point precision for
+awards. Model hashes and the expected optimum were unchanged. See
+`../docs/validation/filmslate-community-cloud-cold-windows.json` for exact values.
+
 The real hosted URL is not verified yet. Existing historical overlap,
 full-corpus text leakage, missing metadata, and price-assumption limitations
 remain; execution checks do not establish predictive accuracy.
+
+There is no existing `cloud.py` file to replace. Use the explicit entry path
+`cloud/streamlit_app.py`. The language brief remains the offline parser; no paid
+natural-language client or API call is present, and no API secret is required.
 
 ## Verify the actual hosted URL
 

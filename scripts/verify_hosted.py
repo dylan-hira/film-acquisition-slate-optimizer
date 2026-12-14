@@ -16,7 +16,7 @@ from typing import Any
 from playwright.sync_api import sync_playwright
 
 
-def run(url, output, browser_executable=None):
+def run(url, output, browser_executable=None, startup_timeout_seconds=600):
     parts = urlsplit(url)
     if parts.scheme not in ['http', 'https'] or not parts.hostname or parts.username or parts.password or parts.query or parts.fragment:
         raise ValueError('Provide a plain HTTP(S) app URL without embedded credentials.')
@@ -29,7 +29,8 @@ def run(url, output, browser_executable=None):
         page.on('pageerror', lambda error: result['javascript_errors'].append(str(error)))
         try:
             page.goto(url, wait_until='domcontentloaded', timeout=120000)
-            page.get_by_role('combobox', name='Festival', exact=True).click(timeout=120000)
+            page.get_by_role('combobox', name='Festival', exact=True).click(timeout=startup_timeout_seconds * 1000)
+            result['startup_controls_ready_seconds'] = round(time.monotonic() - start, 2)
             page.get_by_role('option', name='Cannes', exact=True).click()
             year = page.get_by_role('combobox', name='Festival year', exact=True)
             if year.input_value() != '2022':
@@ -93,5 +94,7 @@ if __name__ == '__main__':
     parser.add_argument('--url', required=True)
     parser.add_argument('--output', type=Path, default=Path('app/validation_runs/hosted'))
     parser.add_argument('--browser-executable')
+    parser.add_argument('--startup-timeout-seconds', type=int, default=600,
+                        help='Allow a free host to complete cold dependency installation before the first controls appear.')
     args = parser.parse_args()
-    run(args.url, args.output, args.browser_executable)
+    run(args.url, args.output, args.browser_executable, args.startup_timeout_seconds)

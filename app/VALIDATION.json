@@ -172,6 +172,13 @@
     "unit_tests_passed": 21,
     "peak_windows_process_tree_rss_mib": 596.12,
     "hosted_run": "PENDING",
-    "models_preprocessing_optimizer": "unchanged"
+    "models_preprocessing_optimizer": "unchanged",
+    "cold_start_report": "../docs/validation/filmslate-community-cloud-cold-windows.json",
+    "cold_start_windows": "PASS: initially absent targets and text cache; fresh downloads and installation",
+    "cold_start_controls_seconds": 160.13,
+    "cold_run_peak_windows_rss_mib": 580.57,
+    "full_cohort_prediction_parity": "PASS: compared to original parallel run, including all 21 row statuses",
+    "paid_api": "Disabled: offline parser only",
+    "hosted_linux_run": "UNVERIFIED"
   }
 }

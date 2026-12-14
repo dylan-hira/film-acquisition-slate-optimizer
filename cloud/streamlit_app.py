@@ -23,7 +23,12 @@ def ready_runtime(setup_fingerprint):
     return initialize_runtime()
 
 
-fingerprint = hashlib.sha256((APP / 'setup.py').read_bytes() + (APP / 'requirements.txt').read_bytes()).hexdigest()
+fingerprint = hashlib.sha256(
+    (APP / 'setup.py').read_bytes() + (APP / 'requirements.txt').read_bytes()
+    + Path(__file__).with_name('setup_runtime.py').read_bytes()
+    + Path(__file__).with_name('requirements.txt').read_bytes()
+    + sys.version.encode()
+).hexdigest()
 try:
     ready_runtime(fingerprint)
 except Exception as exc:

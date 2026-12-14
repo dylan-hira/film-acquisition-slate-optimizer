@@ -1,0 +1,115 @@
+{
+  "status": "PASS",
+  "platform": "Windows 64-bit Python 3.13.17",
+  "cold_preconditions": {
+    "model_targets_absent": true,
+    "text_cache_absent": true
+  },
+  "ui_environment": "Reused tested UI packages, as Community Cloud preinstalls UI requirements",
+  "sampling": "100 ms sum of server/descendant Windows RSS; shared pages may be counted more than once; not Linux cgroup memory",
+  "browser": {
+    "url": "http://127.0.0.1:8505",
+    "status": "PASS",
+    "checks": [
+      "Included Cannes: 21 retained, 20 fully scored from real predictions",
+      "Included Cannes: expected default three-film recommendation rendered",
+      "Uploaded Cannes IDs: real scoring and expected default optimization rendered",
+      "Mobile 390\u00d7844: no page overflow; no JavaScript errors"
+    ],
+    "javascript_errors": [],
+    "startup_controls_ready_seconds": 160.13,
+    "elapsed_seconds": 192.5
+  },
+  "bootstrap_count": 1,
+  "fresh_dependency_installation": "PASS: both targets installed from absent directories",
+  "cold_text_recovery": {
+    "source_hash": "0c29e8bdea2d0c5aa6d7c55ee0277a307badb5e1a73106d667168d64969983b8",
+    "rows": 15170,
+    "max_absolute_difference": 2.531308496145357e-14,
+    "limitation": "Original text features were fitted on the full corpus, including held-out years."
+  },
+  "release_gate": {
+    "status": "PASS",
+    "scope": "Cannes 2022 release gate; not a browser or accuracy test",
+    "elapsed_seconds": 11.61,
+    "lineup_rows": 21,
+    "fully_scored": 20,
+    "eligible": 20,
+    "excluded": 1,
+    "model_sha256": {
+      "models/awards_model.joblib": "2a561f89f7cb70dd5491f92969186fc68b387c3f95fd94baf45625fb8462c475",
+      "models/risk_model.joblib": "80bc65b8e035dabc1bf9f295c35562e95ae63e5ea14f25ce171071f88b352fb8",
+      "revenue/revenue_scoring_package_v2/selected_model.joblib": "865623ff4da1dc4f50d6bf551d0f196ae8037a830f86d171198bd9cc1061be1c"
+    },
+    "text_recovery": {
+      "source_hash": "0c29e8bdea2d0c5aa6d7c55ee0277a307badb5e1a73106d667168d64969983b8",
+      "rows": 15170,
+      "max_absolute_difference": 2.531308496145357e-14,
+      "limitation": "Original text features were fitted on the full corpus, including held-out years."
+    },
+    "revenue_parity": {
+      "status": "PASS",
+      "films_checked": 1314,
+      "features": 178,
+      "max_absolute_log_difference": 3.552713678800501e-15
+    },
+    "titles": [
+      "Triangle of Sadness",
+      "Stars at Noon",
+      "Forever Young"
+    ],
+    "optimization": {
+      "films": 3,
+      "low_spend": 3891726.7191815116,
+      "base_spend": 6486211.198635852,
+      "high_spend": 9729316.797953779,
+      "budget_used": 9729316.797953779,
+      "total_box_office_forecast": 17885416.541040946,
+      "sum_nomination_probabilities": 0.20519064939861398,
+      "sum_win_probabilities": 0.0763726258431749,
+      "mean_underperformance_probability": 0.5869431643625193,
+      "selection_score": 1.4819579494043964,
+      "eligible_after_filters": 20,
+      "solver_status": "optimal"
+    },
+    "constraints": {
+      "budget": 10000000.0,
+      "min_films": 3,
+      "max_films": 3,
+      "cost_basis": "high",
+      "priorities": [
+        3,
+        3,
+        3
+      ],
+      "awards_metric": "nomination",
+      "runtime_min": 0,
+      "runtime_max": 240,
+      "use_runtime": true
+    },
+    "limitations": [
+      "Historical overlap and full-corpus text leakage remain",
+      "Acquisition prices are project assumptions",
+      "No predictive-accuracy claim"
+    ]
+  },
+  "peak_server_tree_rss_mib": 580.57,
+  "processes_at_peak": 4,
+  "elapsed_seconds": 207.03,
+  "hosted_linux_verification": "PENDING: this test ran on Windows, not Community Cloud",
+  "all_row_prediction_comparison": {
+    "status": "PASS",
+    "baseline": "Original integrated parallel run, Cannes 2022",
+    "films": 21,
+    "max_absolute_differences": {
+      "predicted_box_office_2025_usd": 0.0,
+      "nomination_probability": 9.71445146547012e-17,
+      "win_probability": 9.71445146547012e-17,
+      "underperformance_probability": 0.0
+    }
+  },
+  "approved_recurring_budget_usd": 0,
+  "paid_natural_language_api": "Disabled: offline parser only; no paid API client or call",
+  "unit_tests_passed": 21,
+  "type_check": "PASS"
+}
