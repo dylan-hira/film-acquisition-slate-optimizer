@@ -195,6 +195,6 @@
     "report": "../docs/validation/filmslate-advanced-customization.json",
     "local_browser": "PASS",
     "unit_tests_passed": 17,
-    "hosted_browser": "PENDING"
+    "hosted_browser": "FAIL"
   }
 }

@@ -25,8 +25,19 @@
     },
     "elapsed_seconds": 26.47
   },
-  "hosted_browser": "PENDING",
+  "hosted_browser": {
+    "url": "https://appapppy-fwkwwtyfb79xx9jxnays8y.streamlit.app/",
+    "status": "FAIL",
+    "checks": [
+      "Included Cannes: 21 retained, 20 fully scored from real predictions"
+    ],
+    "javascript_errors": [],
+    "startup_controls_ready_seconds": 4.58,
+    "error": "",
+    "elapsed_seconds": 24.61
+  },
   "budget_price_policy": "New scenarios use upper acquisition estimate; Upper / base = 1 uses base prices",
   "model_weights_features_optimizer": "Unchanged",
-  "server_diagnostics": "Retained for operators; logs and raw technical settings removed from app UI"
+  "server_diagnostics": "Retained for operators; logs and raw technical settings removed from app UI",
+  "hosted_note": "Live scoring passed for 21 retained / 20 fully scored Cannes films, but the old log panel was still visible on both attempts. Updated UI not loaded; owner reboot needed. Updated hosted optimization/upload/mobile remain unverified."
 }
