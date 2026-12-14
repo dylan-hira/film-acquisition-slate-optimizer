@@ -1,0 +1,93 @@
+{
+  "started_utc": "2026-12-14T20:18:12.699487+00:00",
+  "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+  "scope": "Local Windows AppTest; real workers; Cannes 2022, all sections",
+  "status": "PASS",
+  "model_sha256_before": {
+    "models\\awards_model.joblib": "2a561f89f7cb70dd5491f92969186fc68b387c3f95fd94baf45625fb8462c475",
+    "models\\risk_model.joblib": "80bc65b8e035dabc1bf9f295c35562e95ae63e5ea14f25ce171071f88b352fb8",
+    "revenue\\revenue_scoring_package_v2\\selected_model.joblib": "865623ff4da1dc4f50d6bf551d0f196ae8037a830f86d171198bd9cc1061be1c"
+  },
+  "text_basis_recovery": {
+    "source_hash": "0c29e8bdea2d0c5aa6d7c55ee0277a307badb5e1a73106d667168d64969983b8",
+    "rows": 15170,
+    "max_absolute_difference": 4.359013150434521e-14,
+    "limitation": "Original text features were fitted on the full corpus, including held-out years."
+  },
+  "revenue_saved_prediction_parity": {
+    "status": "PASS",
+    "films_checked": 1314,
+    "features": 178,
+    "max_absolute_log_difference": 3.552713678800501e-15
+  },
+  "lineup_rows": 21,
+  "fully_scored": 20,
+  "status_counts": {
+    "preparation_status": {
+      "ready": 20,
+      "needs_release_runtime_or_genres": 1
+    },
+    "feature_preparation": {
+      "existing_engineered_features": 18,
+      "rebuilt_from_raw_metadata": 2
+    },
+    "awards_status": {
+      "scored_retrospective_demo": 20,
+      "needs_release_runtime_or_genres": 1
+    },
+    "risk_status": {
+      "scored_retrospective_demo": 20,
+      "needs_release_runtime_or_genres": 1
+    },
+    "revenue_status": {
+      "scored_historical_training_period": 11,
+      "scored_historical_training_reference": 9,
+      "needs_release_runtime_or_genres": 1
+    }
+  },
+  "unscored": [
+    {
+      "title": "Nostalgia",
+      "imdb_id": "tt14034614",
+      "preparation_status": "needs_release_runtime_or_genres"
+    }
+  ],
+  "infeasible_budget_rejected": true,
+  "optimization": {
+    "eligible": 20,
+    "excluded": 1,
+    "summary": {
+      "films": 3,
+      "low_spend": 3891726.7191815116,
+      "base_spend": 6486211.198635852,
+      "high_spend": 9729316.797953779,
+      "budget_used": 9729316.797953779,
+      "total_box_office_forecast": 17885416.541040946,
+      "sum_nomination_probabilities": 0.2051906493986139,
+      "sum_win_probabilities": 0.0763726258431749,
+      "mean_underperformance_probability": 0.5869431643625193,
+      "selection_score": 1.4819579494043964,
+      "eligible_after_filters": 20,
+      "solver_status": "optimal"
+    },
+    "titles": [
+      "Triangle of Sadness",
+      "Stars at Noon",
+      "Forever Young"
+    ],
+    "exhaustive_feasible_slates": 805,
+    "exhaustive_best_objective": 1.4819579494043964
+  },
+  "http_health": {
+    "base_url": "http://127.0.0.1:8502",
+    "status": 200,
+    "body": "ok"
+  },
+  "model_sha256_after": {
+    "models\\awards_model.joblib": "2a561f89f7cb70dd5491f92969186fc68b387c3f95fd94baf45625fb8462c475",
+    "models\\risk_model.joblib": "80bc65b8e035dabc1bf9f295c35562e95ae63e5ea14f25ce171071f88b352fb8",
+    "revenue\\revenue_scoring_package_v2\\selected_model.joblib": "865623ff4da1dc4f50d6bf551d0f196ae8037a830f86d171198bd9cc1061be1c"
+  },
+  "model_weights_unchanged": true,
+  "finished_utc": "2026-12-14T20:18:45.588739+00:00"
+}

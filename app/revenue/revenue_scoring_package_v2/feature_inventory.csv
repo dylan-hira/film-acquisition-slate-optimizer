@@ -1,0 +1,179 @@
+Feature,Type,Missing_pct_latest_fold,Unique_values_latest_fold
+model_log_budget,Numeric / binary,39.450931455566455,3283
+model_budget_missing,Numeric / binary,0.0,2
+model_runtime,Numeric / binary,0.0,182
+model_year,Numeric / binary,0.0,22
+director_prior_films,Numeric / binary,0.26740351189945627,23
+director_prior_revenue_count,Numeric / binary,0.26740351189945627,23
+director_prior_mean_logrev,Numeric / binary,57.72350476869597,4565
+cast_prior_films_sum,Numeric / binary,0.5258935734022641,116
+cast_prior_mean_logrev_avg,Numeric / binary,18.744986184151884,9033
+cast_prior_mean_logrev_max,Numeric / binary,18.744986184151884,7782
+cast_members_with_revenue_history,Numeric / binary,0.5258935734022641,6
+cast_names_available,Numeric / binary,0.0,7
+director_metadata_missing,Numeric / binary,0.0,2
+cast_metadata_missing,Numeric / binary,0.0,2
+director_no_observed_history,Numeric / binary,0.0,2
+director_no_revenue_history,Numeric / binary,0.0,2
+cast_no_revenue_history,Numeric / binary,0.0,2
+cast_revenue_history_share,Numeric / binary,0.5258935734022641,11
+director_log_prior_films,Numeric / binary,0.26740351189945627,23
+cast_log_prior_films,Numeric / binary,0.5258935734022641,116
+cast_track_record_gap,Numeric / binary,18.744986184151884,7426
+model_is_english,Numeric / binary,0.0,2
+model_country_count,Numeric / binary,1.5152865674302523,10
+model_genre_count,Numeric / binary,0.31197076388269895,7
+is_sequel,Numeric / binary,0.0,2
+model_metacritic,Numeric / binary,46.822354933594795,98
+genre_Action,Numeric / binary,0.0,2
+genre_Adventure,Numeric / binary,0.0,2
+genre_Animation,Numeric / binary,0.0,2
+genre_Comedy,Numeric / binary,0.0,2
+genre_Crime,Numeric / binary,0.0,2
+genre_Documentary,Numeric / binary,0.0,2
+genre_Drama,Numeric / binary,0.0,2
+genre_Family,Numeric / binary,0.0,2
+genre_Fantasy,Numeric / binary,0.0,2
+genre_History,Numeric / binary,0.0,2
+genre_Horror,Numeric / binary,0.0,2
+genre_Music,Numeric / binary,0.0,2
+genre_Mystery,Numeric / binary,0.0,2
+genre_Romance,Numeric / binary,0.0,2
+genre_Science Fiction,Numeric / binary,0.0,2
+genre_TV Movie,Numeric / binary,0.0,2
+genre_Thriller,Numeric / binary,0.0,2
+genre_War,Numeric / binary,0.0,2
+genre_Western,Numeric / binary,0.0,2
+kw_based_on_novel_or_book,Numeric / binary,0.0,2
+kw_based_on_true_story,Numeric / binary,0.0,2
+kw_biography,Numeric / binary,0.0,2
+kw_remake,Numeric / binary,0.0,2
+kw_loss_of_loved_one,Numeric / binary,0.0,2
+kw_parent_child_relationship,Numeric / binary,0.0,2
+kw_murder,Numeric / binary,0.0,2
+kw_sibling_relationship,Numeric / binary,0.0,2
+kw_friendship,Numeric / binary,0.0,2
+kw_new_love,Numeric / binary,0.0,2
+kw_dying_and_death,Numeric / binary,0.0,2
+kw_family,Numeric / binary,0.0,2
+kw_revenge,Numeric / binary,0.0,2
+kw_police,Numeric / binary,0.0,2
+kw_teacher,Numeric / binary,0.0,2
+kw_wedding,Numeric / binary,0.0,2
+kw_musical,Numeric / binary,0.0,2
+kw_extramarital_affair,Numeric / binary,0.0,2
+kw_love_of_one_s_life,Numeric / binary,0.0,2
+kw_husband_wife_relationship,Numeric / binary,0.0,2
+kw_daughter,Numeric / binary,0.0,2
+kw_california,Numeric / binary,0.0,2
+kw_new_york_city,Numeric / binary,0.0,2
+kw_germany,Numeric / binary,0.0,2
+kw_france,Numeric / binary,0.0,2
+kw_england,Numeric / binary,0.0,2
+kw_paris,Numeric / binary,0.0,2
+kw_london,Numeric / binary,0.0,2
+kw_los_angeles,Numeric / binary,0.0,2
+kw_berlin,Numeric / binary,0.0,2
+country_Afghanistan,Numeric / binary,0.0,2
+country_Algeria,Numeric / binary,0.0,2
+country_Andorra,Numeric / binary,0.0,1
+country_Argentina,Numeric / binary,0.0,2
+country_Armenia,Numeric / binary,0.0,2
+country_Australia,Numeric / binary,0.0,2
+country_Austria,Numeric / binary,0.0,2
+country_Bahamas,Numeric / binary,0.0,2
+country_Bangladesh,Numeric / binary,0.0,2
+country_Belarus,Numeric / binary,0.0,2
+country_Belgium,Numeric / binary,0.0,2
+country_Bosnia and Herzegovina,Numeric / binary,0.0,2
+country_Brazil,Numeric / binary,0.0,2
+country_Bulgaria,Numeric / binary,0.0,2
+country_Burkina Faso,Numeric / binary,0.0,1
+country_Cambodia,Numeric / binary,0.0,2
+country_Canada,Numeric / binary,0.0,2
+country_Chile,Numeric / binary,0.0,2
+country_China,Numeric / binary,0.0,2
+country_Colombia,Numeric / binary,0.0,2
+country_Cook Islands,Numeric / binary,0.0,2
+country_Croatia,Numeric / binary,0.0,2
+country_Cuba,Numeric / binary,0.0,2
+country_Cyprus,Numeric / binary,0.0,2
+country_Czech Republic,Numeric / binary,0.0,2
+country_Denmark,Numeric / binary,0.0,2
+country_Djibouti,Numeric / binary,0.0,1
+country_Dominican Republic,Numeric / binary,0.0,2
+country_Egypt,Numeric / binary,0.0,2
+country_Estonia,Numeric / binary,0.0,2
+country_Finland,Numeric / binary,0.0,2
+country_France,Numeric / binary,0.0,2
+country_Georgia,Numeric / binary,0.0,2
+country_Germany,Numeric / binary,0.0,2
+country_Ghana,Numeric / binary,0.0,2
+country_Greece,Numeric / binary,0.0,2
+country_Hong Kong,Numeric / binary,0.0,2
+country_Hungary,Numeric / binary,0.0,2
+country_Iceland,Numeric / binary,0.0,2
+country_India,Numeric / binary,0.0,2
+country_Indonesia,Numeric / binary,0.0,2
+country_Iran,Numeric / binary,0.0,2
+country_Iraq,Numeric / binary,0.0,2
+country_Ireland,Numeric / binary,0.0,2
+country_Israel,Numeric / binary,0.0,2
+country_Italy,Numeric / binary,0.0,2
+country_Japan,Numeric / binary,0.0,2
+country_Kazakhstan,Numeric / binary,0.0,2
+country_Kenya,Numeric / binary,0.0,2
+country_Kuwait,Numeric / binary,0.0,2
+country_Latvia,Numeric / binary,0.0,2
+country_Lebanon,Numeric / binary,0.0,2
+country_Liberia,Numeric / binary,0.0,1
+country_Liechtenstein,Numeric / binary,0.0,2
+country_Lithuania,Numeric / binary,0.0,2
+country_Luxembourg,Numeric / binary,0.0,2
+country_Malaysia,Numeric / binary,0.0,2
+country_Maldives,Numeric / binary,0.0,2
+country_Mali,Numeric / binary,0.0,2
+country_Malta,Numeric / binary,0.0,2
+country_Mexico,Numeric / binary,0.0,2
+country_Mongolia,Numeric / binary,0.0,2
+country_Morocco,Numeric / binary,0.0,2
+country_Mozambique,Numeric / binary,0.0,2
+country_Myanmar,Numeric / binary,0.0,1
+country_Netherlands,Numeric / binary,0.0,2
+country_New Zealand,Numeric / binary,0.0,2
+country_Nigeria,Numeric / binary,0.0,2
+country_Northern Ireland,Numeric / binary,0.0,2
+country_Norway,Numeric / binary,0.0,2
+country_Pakistan,Numeric / binary,0.0,2
+country_Palestinian Territory,Numeric / binary,0.0,2
+country_Panama,Numeric / binary,0.0,2
+country_Peru,Numeric / binary,0.0,2
+country_Philippines,Numeric / binary,0.0,2
+country_Poland,Numeric / binary,0.0,2
+country_Portugal,Numeric / binary,0.0,2
+country_Qatar,Numeric / binary,0.0,2
+country_Romania,Numeric / binary,0.0,2
+country_Russia,Numeric / binary,0.0,2
+country_Serbia,Numeric / binary,0.0,2
+country_Singapore,Numeric / binary,0.0,2
+country_Slovakia,Numeric / binary,0.0,2
+country_Slovenia,Numeric / binary,0.0,2
+country_South Africa,Numeric / binary,0.0,2
+country_South Korea,Numeric / binary,0.0,2
+country_Spain,Numeric / binary,0.0,2
+country_Sri Lanka,Numeric / binary,0.0,2
+country_Sweden,Numeric / binary,0.0,2
+country_Switzerland,Numeric / binary,0.0,2
+country_Taiwan,Numeric / binary,0.0,2
+country_Thailand,Numeric / binary,0.0,2
+country_Tunisia,Numeric / binary,0.0,2
+country_Turkey,Numeric / binary,0.0,2
+country_Ukraine,Numeric / binary,0.0,2
+country_United Arab Emirates,Numeric / binary,0.0,2
+country_United Kingdom,Numeric / binary,0.0,2
+country_United States of America,Numeric / binary,0.0,2
+country_Uruguay,Numeric / binary,0.0,2
+country_Venezuela,Numeric / binary,0.0,2
+country_Vietnam,Numeric / binary,0.0,2
+country_Other,Numeric / binary,0.0,2
+Original Language,Categorical,0.0,74

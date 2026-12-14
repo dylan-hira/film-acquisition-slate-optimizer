@@ -1,0 +1,29 @@
+model_year,rows,positive_revenue,domestic_fallback,eligible,metacritic_available,Use
+2000,257,257,23,234,196,Development
+2001,323,323,29,293,239,Development
+2002,371,371,30,341,272,Development
+2003,395,395,33,361,261,Development
+2004,427,427,36,390,276,Development
+2005,441,441,24,417,269,Development
+2006,513,513,35,474,310,Development
+2007,577,577,39,535,329,Development
+2008,560,560,34,523,298,Development
+2009,589,589,25,564,301,Development
+2010,582,582,40,540,299,Development
+2011,630,630,74,554,376,Development
+2012,669,669,71,595,371,Development
+2013,616,616,42,573,335,Development
+2014,679,679,32,644,364,Development
+2015,665,665,21,641,343,Development
+2016,692,692,28,662,350,Development
+2017,744,744,24,716,333,Development
+2018,712,712,36,676,323,Development
+2019,668,668,18,648,282,Development
+2020,416,416,9,404,203,Development
+2021,484,482,45,434,268,Development
+2022,597,596,63,531,267,Development
+2023,671,670,51,608,269,Final test
+2024,783,780,60,706,295,Final test
+2025,686,685,42,630,266,Excluded from this experiment
+2026,422,420,22,391,172,Excluded from this experiment
+2027,1,1,0,1,1,Excluded from this experiment

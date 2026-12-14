@@ -1,0 +1,5 @@
+# Preserve exact bytes of the supplied FilmSlate inference assets.
+app/data/** -text
+app/models/** -text
+app/revenue/**/*.joblib -text
+app/revenue/**/*.csv -text

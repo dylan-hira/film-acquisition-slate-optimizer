@@ -1,0 +1,275 @@
+{
+  "Baseline": {
+    "family": "Baseline",
+    "parameters": {}
+  },
+  "Linear regression": {
+    "family": "Linear regression",
+    "parameters": {}
+  },
+  "Ridge": {
+    "family": "Ridge",
+    "parameters": {
+      "alpha": 10.0
+    }
+  },
+  "Random forest": {
+    "family": "Random forest",
+    "parameters": {
+      "n_estimators": 400,
+      "max_depth": 12,
+      "min_samples_leaf": 5,
+      "max_features": 0.8
+    }
+  },
+  "Extra trees": {
+    "family": "Extra trees",
+    "parameters": {
+      "n_estimators": 400,
+      "min_samples_leaf": 5,
+      "max_features": 0.8
+    }
+  },
+  "Histogram boosting": {
+    "family": "Histogram boosting",
+    "parameters": {
+      "max_iter": 400,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20,
+      "l2_regularization": 10
+    }
+  },
+  "CatBoost original": {
+    "family": "CatBoost",
+    "parameters": {
+      "iterations": 600,
+      "learning_rate": 0.03,
+      "depth": 4,
+      "l2_leaf_reg": 5
+    }
+  },
+  "CatBoost tuned prior": {
+    "family": "CatBoost",
+    "parameters": {
+      "iterations": 400,
+      "learning_rate": 0.06,
+      "depth": 4,
+      "l2_leaf_reg": 5
+    }
+  },
+  "CatBoost search 01": {
+    "family": "CatBoost",
+    "parameters": {
+      "random_strength": 1.0,
+      "learning_rate": 0.025,
+      "l2_leaf_reg": 20,
+      "iterations": 1000,
+      "depth": 6
+    }
+  },
+  "CatBoost search 02": {
+    "family": "CatBoost",
+    "parameters": {
+      "random_strength": 0.5,
+      "learning_rate": 0.05,
+      "l2_leaf_reg": 3,
+      "iterations": 1000,
+      "depth": 3
+    }
+  },
+  "CatBoost search 03": {
+    "family": "CatBoost",
+    "parameters": {
+      "random_strength": 0.5,
+      "learning_rate": 0.025,
+      "l2_leaf_reg": 3,
+      "iterations": 1000,
+      "depth": 4
+    }
+  },
+  "CatBoost search 04": {
+    "family": "CatBoost",
+    "parameters": {
+      "random_strength": 0.5,
+      "learning_rate": 0.05,
+      "l2_leaf_reg": 20,
+      "iterations": 400,
+      "depth": 3
+    }
+  },
+  "CatBoost search 05": {
+    "family": "CatBoost",
+    "parameters": {
+      "random_strength": 2.0,
+      "learning_rate": 0.05,
+      "l2_leaf_reg": 20,
+      "iterations": 700,
+      "depth": 6
+    }
+  },
+  "CatBoost search 06": {
+    "family": "CatBoost",
+    "parameters": {
+      "random_strength": 2.0,
+      "learning_rate": 0.05,
+      "l2_leaf_reg": 10,
+      "iterations": 700,
+      "depth": 5
+    }
+  },
+  "CatBoost search 07": {
+    "family": "CatBoost",
+    "parameters": {
+      "random_strength": 0.5,
+      "learning_rate": 0.025,
+      "l2_leaf_reg": 10,
+      "iterations": 1000,
+      "depth": 6
+    }
+  },
+  "CatBoost search 08": {
+    "family": "CatBoost",
+    "parameters": {
+      "random_strength": 1.0,
+      "learning_rate": 0.025,
+      "l2_leaf_reg": 5,
+      "iterations": 700,
+      "depth": 4
+    }
+  },
+  "CatBoost search 09": {
+    "family": "CatBoost",
+    "parameters": {
+      "random_strength": 0.5,
+      "learning_rate": 0.08,
+      "l2_leaf_reg": 5,
+      "iterations": 1000,
+      "depth": 4
+    }
+  },
+  "CatBoost search 10": {
+    "family": "CatBoost",
+    "parameters": {
+      "random_strength": 1.0,
+      "learning_rate": 0.05,
+      "l2_leaf_reg": 3,
+      "iterations": 700,
+      "depth": 4
+    }
+  },
+  "CatBoost search 11": {
+    "family": "CatBoost",
+    "parameters": {
+      "random_strength": 0.5,
+      "learning_rate": 0.025,
+      "l2_leaf_reg": 5,
+      "iterations": 700,
+      "depth": 4
+    }
+  },
+  "CatBoost search 12": {
+    "family": "CatBoost",
+    "parameters": {
+      "random_strength": 1.0,
+      "learning_rate": 0.08,
+      "l2_leaf_reg": 20,
+      "iterations": 700,
+      "depth": 3
+    }
+  },
+  "Histogram search 01": {
+    "family": "Histogram boosting",
+    "parameters": {
+      "min_samples_leaf": 40,
+      "max_leaf_nodes": 15,
+      "max_iter": 250,
+      "learning_rate": 0.03,
+      "l2_regularization": 15
+    }
+  },
+  "Histogram search 02": {
+    "family": "Histogram boosting",
+    "parameters": {
+      "min_samples_leaf": 20,
+      "max_leaf_nodes": 7,
+      "max_iter": 500,
+      "learning_rate": 0.03,
+      "l2_regularization": 0
+    }
+  },
+  "Histogram search 03": {
+    "family": "Histogram boosting",
+    "parameters": {
+      "min_samples_leaf": 20,
+      "max_leaf_nodes": 15,
+      "max_iter": 250,
+      "learning_rate": 0.03,
+      "l2_regularization": 0
+    }
+  },
+  "Histogram search 04": {
+    "family": "Histogram boosting",
+    "parameters": {
+      "min_samples_leaf": 40,
+      "max_leaf_nodes": 7,
+      "max_iter": 500,
+      "learning_rate": 0.03,
+      "l2_regularization": 15
+    }
+  },
+  "Ridge alpha=1": {
+    "family": "Ridge",
+    "parameters": {
+      "alpha": 1.0
+    }
+  },
+  "Ridge alpha=100": {
+    "family": "Ridge",
+    "parameters": {
+      "alpha": 100.0
+    }
+  },
+  "Ridge alpha=1000": {
+    "family": "Ridge",
+    "parameters": {
+      "alpha": 1000.0
+    }
+  },
+  "Blend 0.25 CatBoost search 05 + 0.75 Histogram boosting": {
+    "family": "Blend",
+    "parameters": {},
+    "components": [
+      "CatBoost search 05",
+      "Histogram boosting"
+    ],
+    "weights": [
+      0.25,
+      0.75
+    ]
+  },
+  "Blend 0.5 CatBoost search 05 + 0.5 Histogram boosting": {
+    "family": "Blend",
+    "parameters": {},
+    "components": [
+      "CatBoost search 05",
+      "Histogram boosting"
+    ],
+    "weights": [
+      0.5,
+      0.5
+    ]
+  },
+  "Blend 0.75 CatBoost search 05 + 0.25 Histogram boosting": {
+    "family": "Blend",
+    "parameters": {},
+    "components": [
+      "CatBoost search 05",
+      "Histogram boosting"
+    ],
+    "weights": [
+      0.75,
+      0.25
+    ]
+  }
+}

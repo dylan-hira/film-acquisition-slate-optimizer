@@ -1,0 +1,160 @@
+{
+  "scope": "Supplied inference assets and revenue package; exact working-source match verified before integration tests",
+  "files": [
+    {
+      "path": "app/data/enriched_festival_films.csv",
+      "bytes": 1939054,
+      "sha256": "5ec32c7c99d612056f0ed1f71a6734f36d74d832c8e1bed393e3b8e2167ed265"
+    },
+    {
+      "path": "app/data/festival_lineups.xlsx",
+      "bytes": 301918,
+      "sha256": "47797defed446b7e628e26e3585de53ab3a6c54de614666cc747b2b01bb438fb"
+    },
+    {
+      "path": "app/data/film_features_v2.csv",
+      "bytes": 26846705,
+      "sha256": "fdee32350a2650ecda1d8a38fd1126dd98e3bc926813a53adc37b77e9c9134d7"
+    },
+    {
+      "path": "app/models/awards_model.joblib",
+      "bytes": 2390139,
+      "sha256": "2a561f89f7cb70dd5491f92969186fc68b387c3f95fd94baf45625fb8462c475"
+    },
+    {
+      "path": "app/models/risk_model.joblib",
+      "bytes": 12663081,
+      "sha256": "80bc65b8e035dabc1bf9f295c35562e95ae63e5ea14f25ce171071f88b352fb8"
+    },
+    {
+      "path": "app/revenue/revenue_scoring_package_v2/__init__.py",
+      "bytes": 146,
+      "sha256": "4ed49d456581f8cbc39416be2d3d2dcc31ce294c22981ecbe89676fa8e87b7d9"
+    },
+    {
+      "path": "app/revenue/revenue_scoring_package_v2/blend_support.py",
+      "bytes": 681,
+      "sha256": "3ef10baa28ec8fab1d98bf69cc790d7ea2e6b57ca2a38e2dfdf331bf36531733"
+    },
+    {
+      "path": "app/revenue/revenue_scoring_package_v2/data_audit.csv",
+      "bytes": 1135,
+      "sha256": "0fa0b21ce6b91f8d29999c21da6043fad7dc55a70b87c6a459c55eb5ae0e7016"
+    },
+    {
+      "path": "app/revenue/revenue_scoring_package_v2/diagnostic_Actual_revenue_band.csv",
+      "bytes": 253,
+      "sha256": "045833d16bd956b151e36f93cd020f46aa2d477945c77501be920dc8ba2cddee"
+    },
+    {
+      "path": "app/revenue/revenue_scoring_package_v2/diagnostic_Budget_band.csv",
+      "bytes": 292,
+      "sha256": "f324784cbec2c5eae4cff5f29d9c960d34e341563c954bb31065630752215414"
+    },
+    {
+      "path": "app/revenue/revenue_scoring_package_v2/diagnostic_Documentary.csv",
+      "bytes": 142,
+      "sha256": "c8f9e74a7a35f5913647eb71eb7808019347466ce5e763c4df4de29e3ff6b8a1"
+    },
+    {
+      "path": "app/revenue/revenue_scoring_package_v2/diagnostic_release_year.csv",
+      "bytes": 141,
+      "sha256": "316195d67c2c02a076a47ef8d93f8b238bc73c32000f07ec0c35e0616fbe4a76"
+    },
+    {
+      "path": "app/revenue/revenue_scoring_package_v2/experiment_metadata.json",
+      "bytes": 5578,
+      "sha256": "cfa5efe8936bdfcf8e8dde7b743043f35771348c86ead14a088ebdf065573057"
+    },
+    {
+      "path": "app/revenue/revenue_scoring_package_v2/feature_inventory.csv",
+      "bytes": 7485,
+      "sha256": "c2ae3301489c194a547fde21db28f0d2f11f8bc8fb64abe43c20fd52c4b8b8d2"
+    },
+    {
+      "path": "app/revenue/revenue_scoring_package_v2/features.py",
+      "bytes": 15632,
+      "sha256": "edc3e8bea0b022f54ef073abb83686e3a5bdc42b6e081b176abe92f95d99d35f"
+    },
+    {
+      "path": "app/revenue/revenue_scoring_package_v2/grouped_importance.csv",
+      "bytes": 587,
+      "sha256": "fd2a46021141ab2c7abd4f290a32015e1d0a991d92a2d9f9c58b946bb16fcaf0"
+    },
+    {
+      "path": "app/revenue/revenue_scoring_package_v2/model_specifications.json",
+      "bytes": 5637,
+      "sha256": "c1d80e62527b90d40605c16566c02f8c97a577646cc0afb943fc7d2db8871ea2"
+    },
+    {
+      "path": "app/revenue/revenue_scoring_package_v2/package_verification.json",
+      "bytes": 491,
+      "sha256": "cbdee10c62fa60cf61039d9d613b2a9ae6aa054639405263db8cb313d260a576"
+    },
+    {
+      "path": "app/revenue/revenue_scoring_package_v2/predict_revenue.py",
+      "bytes": 6531,
+      "sha256": "745e49faaed404f6c34dc33b5c537e2a93741163ad6be327bb2b31d9239fb125"
+    },
+    {
+      "path": "app/revenue/revenue_scoring_package_v2/README.md",
+      "bytes": 4421,
+      "sha256": "5d6964b0fa6c5a06eace2f56cf9082599ef3ca5042638b83c15685790854213d"
+    },
+    {
+      "path": "app/revenue/revenue_scoring_package_v2/reference_films.csv",
+      "bytes": 4141021,
+      "sha256": "1a15a4a76e96157accdb3f3710f41cc2c19e433fb3a19164b325ecb9dcb3029c"
+    },
+    {
+      "path": "app/revenue/revenue_scoring_package_v2/requirements-lock.txt",
+      "bytes": 78,
+      "sha256": "1620aada486f10d338bc108f18ca1b0e8c425a7021574a031eb90e2c6eb23a08"
+    },
+    {
+      "path": "app/revenue/revenue_scoring_package_v2/selected_model.joblib",
+      "bytes": 1646629,
+      "sha256": "865623ff4da1dc4f50d6bf551d0f196ae8037a830f86d171198bd9cc1061be1c"
+    },
+    {
+      "path": "app/revenue/revenue_scoring_package_v2/serialization_verification.json",
+      "bytes": 82,
+      "sha256": "8d567b9e98ec9f3162b865aeb2a8c882b9aef8e574c972b235591d2c0512fbf9"
+    },
+    {
+      "path": "app/revenue/revenue_scoring_package_v2/source_coverage_development.csv",
+      "bytes": 371,
+      "sha256": "d9a8fcd26bd213b043de983e54f434e76298792dc5e1b55cd8ea3c7c5f345634"
+    },
+    {
+      "path": "app/revenue/revenue_scoring_package_v2/test_candidate_metadata.csv",
+      "bytes": 431450,
+      "sha256": "2dc9bd0074f9419cd2379836c85caa1d958fd22d98b1642f4d7382c4a5d4f61b"
+    },
+    {
+      "path": "app/revenue/revenue_scoring_package_v2/test_predictions.csv",
+      "bytes": 1416680,
+      "sha256": "16577a26a00d17db73a58836fc2bc2a5d52af4c22eec8d7869c4746f83dfef19"
+    },
+    {
+      "path": "app/revenue/revenue_scoring_package_v2/test_results.csv",
+      "bytes": 1270,
+      "sha256": "6c1e9370d9ed697ac4f7298bd50751284fd2f6544c2c878252f83d3d2928cfba"
+    },
+    {
+      "path": "app/revenue/revenue_scoring_package_v2/validation_by_year.csv",
+      "bytes": 18004,
+      "sha256": "a2c1086a61c1459c3e1fb047a2ec822e2f5b72b7f31153cc17c734366d639a13"
+    },
+    {
+      "path": "app/revenue/revenue_scoring_package_v2/validation_predictions.csv",
+      "bytes": 7298534,
+      "sha256": "8ce4a5bc05ae2728e9632681f4b2caffd7e8ffeae036ffd7ef2e7a4da9536776"
+    },
+    {
+      "path": "app/revenue/revenue_scoring_package_v2/validation_summary.csv",
+      "bytes": 3605,
+      "sha256": "56279d768c1e3256d0f2682db98663ec475dc2c210c4ed30aecb153f86949ddc"
+    }
+  ]
+}

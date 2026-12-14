@@ -28,7 +28,20 @@ Current and potential sources include Sundance lineup data, box office results, 
 
 ## Status
 
-Early development. Data sources, financial assumptions, and the final interface are still being defined.
+The `app/` folder now contains the working FilmSlate.AI Streamlit prototype: festival slate selection, feature preparation, saved-model predictions, an editable acquisition brief, exact constrained optimization, and scenario comparison. Historical overlap, full-corpus text-feature leakage, and hypothetical acquisition-price assumptions remain explicit limitations. The existing team datasets and preparation scripts are preserved.
+
+### Run FilmSlate.AI locally
+
+Use Python 3.13, open a terminal in the repository, then run:
+
+```bash
+cd app
+python launch.py
+```
+
+The first run installs the UI and separate model dependency targets. Awards/risk uses scikit-learn 1.7.1; revenue uses 1.6.1. Do not combine those targets. The default local URL is http://127.0.0.1:8501. See [application instructions](app/README.md), [validation scope](app/VALIDATION.json), and [integration record](docs/FILMSLATE_INTEGRATION.md).
+
+The integration is prepared on a feature branch for review; it does not deploy an app or merge into `main`. Bundled inference data/models must remain in approved private storage and must not be published to a public repository without permission.
 
 ## Team
 

@@ -218,3 +218,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# FilmSlate generated runtime files and secrets (at any depth)
+.python/
+.venv-dev/
+environments/
+cache/
+validation_runs/
+uploads/
+temp/
+tmp/
+.env.*
+!.env.example
+secrets.toml
