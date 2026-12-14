@@ -1,0 +1,4 @@
+-r ../app/requirements.txt
+# Community Cloud may build its UI environment with uv without pip installed.
+# The existing isolated-target installer needs python -m pip on a cold start.
+pip==26.2.2

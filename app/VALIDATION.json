@@ -162,5 +162,16 @@
     "Docker_image_build": "NOT_RUN: Docker not installed",
     "hosted_workflow": "NOT_RUN: no service yet",
     "model_weights": "unchanged"
+  },
+  "free_community_cloud_2026_12_14": {
+    "status": "LOCAL_WINDOWS_PASS_HOSTED_LINUX_PENDING",
+    "report": "../docs/validation/filmslate-community-cloud-windows.json",
+    "budget_usd": 0,
+    "entrypoint": "cloud/streamlit_app.py",
+    "branch": "feature/community-cloud",
+    "unit_tests_passed": 21,
+    "peak_windows_process_tree_rss_mib": 596.12,
+    "hosted_run": "PENDING",
+    "models_preprocessing_optimizer": "unchanged"
   }
 }

@@ -1,4 +1,4 @@
-# PAID CONFIGURATION EXAMPLE. Do not apply/sync before the owner approves cost.
+# PAID ROUTE DECLINED. Reference only; do not apply/sync. Current budget is $0.
 # Deliberately not named render.yaml: a repository push alone provisions nothing.
 # Pricing checked 2026-12-14: 1c-2g is $25/month compute, plus applicable usage/tax.
 services:

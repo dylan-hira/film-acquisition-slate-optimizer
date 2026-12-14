@@ -1,0 +1,119 @@
+{
+  "status": "LOCAL_WINDOWS_PASS_HOSTED_LINUX_PENDING",
+  "approved_budget_usd": 0,
+  "entrypoint": "cloud/streamlit_app.py",
+  "branch": "feature/community-cloud",
+  "unit_tests_passed": 21,
+  "type_check": "PASS",
+  "warm_bootstrap_count_across_browser_reruns": 1,
+  "initialization_scope": "Existing exact-pin targets reused locally; Linux cold dependency installation not yet verified",
+  "isolated_sklearn": {
+    "awards_risk": "1.7.1",
+    "revenue": "1.6.1"
+  },
+  "low_memory_mode": true,
+  "release_gate": {
+    "status": "PASS",
+    "scope": "Cannes 2022 release gate; not a browser or accuracy test",
+    "elapsed_seconds": 18.74,
+    "lineup_rows": 21,
+    "fully_scored": 20,
+    "eligible": 20,
+    "excluded": 1,
+    "model_sha256": {
+      "models/awards_model.joblib": "2a561f89f7cb70dd5491f92969186fc68b387c3f95fd94baf45625fb8462c475",
+      "models/risk_model.joblib": "80bc65b8e035dabc1bf9f295c35562e95ae63e5ea14f25ce171071f88b352fb8",
+      "revenue/revenue_scoring_package_v2/selected_model.joblib": "865623ff4da1dc4f50d6bf551d0f196ae8037a830f86d171198bd9cc1061be1c"
+    },
+    "text_recovery": {
+      "source_hash": "0c29e8bdea2d0c5aa6d7c55ee0277a307badb5e1a73106d667168d64969983b8",
+      "rows": 15170,
+      "max_absolute_difference": 4.359013150434521e-14,
+      "limitation": "Original text features were fitted on the full corpus, including held-out years."
+    },
+    "revenue_parity": {
+      "status": "PASS",
+      "films_checked": 1314,
+      "features": 178,
+      "max_absolute_log_difference": 3.552713678800501e-15
+    },
+    "titles": [
+      "Triangle of Sadness",
+      "Stars at Noon",
+      "Forever Young"
+    ],
+    "optimization": {
+      "films": 3,
+      "low_spend": 3891726.7191815116,
+      "base_spend": 6486211.198635852,
+      "high_spend": 9729316.797953779,
+      "budget_used": 9729316.797953779,
+      "total_box_office_forecast": 17885416.541040946,
+      "sum_nomination_probabilities": 0.20519064939861398,
+      "sum_win_probabilities": 0.0763726258431749,
+      "mean_underperformance_probability": 0.5869431643625193,
+      "selection_score": 1.4819579494043964,
+      "eligible_after_filters": 20,
+      "solver_status": "optimal"
+    },
+    "constraints": {
+      "budget": 10000000.0,
+      "min_films": 3,
+      "max_films": 3,
+      "cost_basis": "high",
+      "priorities": [
+        3,
+        3,
+        3
+      ],
+      "awards_metric": "nomination",
+      "runtime_min": 0,
+      "runtime_max": 240,
+      "use_runtime": true
+    },
+    "limitations": [
+      "Historical overlap and full-corpus text leakage remain",
+      "Acquisition prices are project assumptions",
+      "No predictive-accuracy claim"
+    ]
+  },
+  "memory_and_browser": {
+    "platform": "Windows 64-bit Python 3.13.17",
+    "scope": "Free Community Cloud entry point, low-memory mode; locally preinstalled targets; one user/request at a time",
+    "caveat": "Sampled sum of Windows process RSS, including worker processes; shared pages can be counted more than once. Not Linux cgroup memory or a capacity guarantee.",
+    "standalone_cold_text_probe": {
+      "peak_sum_rss_mib": 271.59,
+      "processes_at_peak": 2,
+      "sample_interval_seconds": 0.1,
+      "elapsed_seconds": 7.65,
+      "exit_code": 0
+    },
+    "release_gate_warm_text_cache": {
+      "peak_sum_rss_mib": 439.88,
+      "processes_at_peak": 4,
+      "sample_interval_seconds": 0.1,
+      "elapsed_seconds": 19.8,
+      "exit_code": 0
+    },
+    "browser": {
+      "url": "http://127.0.0.1:8504",
+      "status": "PASS",
+      "checks": [
+        "Included Cannes: 21 retained, 20 fully scored from real predictions",
+        "Included Cannes: expected default three-film recommendation rendered",
+        "Uploaded Cannes IDs: real scoring and expected default optimization rendered",
+        "Mobile 390\u00d7844: no page overflow; no JavaScript errors"
+      ],
+      "javascript_errors": [],
+      "elapsed_seconds": 35.63
+    },
+    "status": "PASS",
+    "community_cloud_server_plus_workers": {
+      "peak_sum_rss_mib": 596.12,
+      "processes_at_peak": 4,
+      "sample_interval_seconds": 0.1
+    }
+  },
+  "hosted_url": null,
+  "paid_resources_created": false
+}

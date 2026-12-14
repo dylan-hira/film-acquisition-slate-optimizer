@@ -1,5 +1,10 @@
 # FilmSlate on Render with Docker
 
+**Current budget: $0. Paid hosting was declined.** The active free route is
+[Streamlit Community Cloud](../cloud/README.md) on `feature/community-cloud`.
+The Docker/Render material below is retained as an optional reference; it is not
+permission to create a paid service. No Render service was created.
+
 Deployment preparation is on `feature/render-docker`, based on the current GitHub
 `main` after the FilmSlate integration merge. The UI, saved weights, preprocessing,
 and optimizer are preserved. No service has been created by this preparation.

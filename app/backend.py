@@ -1,9 +1,11 @@
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
+from threading import Lock
 import os,sys,json,subprocess,tempfile,logging,time
 import numpy as np
 import pandas as pd
 ROOT=Path(__file__).parent
+SCORING_LOCK=Lock()
 WORKER_LOG=logging.getLogger('filmslate.workers')
 if not WORKER_LOG.handlers:
     handler=logging.StreamHandler(sys.stdout)
@@ -83,6 +85,14 @@ def assemble(lineup,festival,year):
     return pd.DataFrame(status),pd.DataFrame(prepared)
 
 def score(lineup,festival,year):
+    # The free-host entry enables this mode to avoid overlapping model jobs.
+    # Saved features, predictions, merge order, and optimizer behavior are unchanged.
+    if os.environ.get('FILMSLATE_LOW_MEMORY')=='1':
+        with SCORING_LOCK:
+            return _score(lineup,festival,year)
+    return _score(lineup,festival,year)
+
+def _score(lineup,festival,year):
     status,raw=assemble(lineup,festival,year)
     with tempfile.TemporaryDirectory(prefix='filmslate_') as td:
         work=Path(td)
@@ -102,7 +112,7 @@ def score(lineup,festival,year):
               work/'prepared.csv',dest,ROOT/'models/awards_model.joblib',ROOT/'models/risk_model.joblib',
               ROOT/'revenue/revenue_scoring_package_v2')
             return mode,pd.read_csv(dest,dtype={'_feature_key':'string'}),log
-        with ThreadPoolExecutor(max_workers=2) as pool:
+        with ThreadPoolExecutor(max_workers=1 if os.environ.get('FILMSLATE_LOW_MEMORY')=='1' else 2) as pool:
             for mode,result,log in pool.map(scoring,['awards_risk','revenue']):
                 status=status.merge(result,on='_feature_key',how='left',validate='one_to_one');logs[mode]=log
         names=['_feature_key','Movie ID','Title','release_year','Budget_real','Genres','runtime_min','Original Language',

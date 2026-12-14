@@ -1,0 +1,3 @@
+# Community Cloud starts in the repository root. Reuse the existing app theme.
+[theme]
+base = "app/.streamlit/config.toml"
