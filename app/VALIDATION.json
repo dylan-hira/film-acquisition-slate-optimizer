@@ -151,5 +151,16 @@
       "fetched_origin_main": "7e017879c50ba638788f4122a05c0853b39eadc3"
     }
   },
-  "validation_records_note": "Earlier entries describe standalone development runs; repository_integration_2026_12_14 records fresh integrated-checkout verification."
+  "validation_records_note": "Earlier entries describe standalone development runs; repository_integration_2026_12_14 records fresh integrated-checkout verification.",
+  "docker_render_preparation_2026_12_14": {
+    "status": "LOCAL_WINDOWS_PASS_CONTAINER_AND_HOST_PENDING",
+    "report": "../docs/validation/filmslate-production-windows.json",
+    "branch": "feature/render-docker",
+    "unit_tests_passed": 15,
+    "windows_production_browser": "PASS: included and uploaded Cannes, scoring and optimization, desktop/mobile",
+    "peak_process_tree_rss_mib": 679.47,
+    "Docker_image_build": "NOT_RUN: Docker not installed",
+    "hosted_workflow": "NOT_RUN: no service yet",
+    "model_weights": "unchanged"
+  }
 }

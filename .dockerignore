@@ -1,0 +1,22 @@
+# Build context is an allowlist: keep unrelated team data and Git history out.
+**
+!app/
+!app/**
+
+# Never replace Linux packages or verified build-time cache with Windows artifacts.
+app/.python/
+app/.venv/
+app/.venv-dev/
+app/environments/
+app/cache/
+app/**/__pycache__/
+app/**/*.pyc
+app/validation_runs/
+app/uploads/
+app/temp/
+app/tmp/
+app/**/*.log
+app/.env
+app/.env.*
+app/**/secrets.toml
+app/deployment-verification.json

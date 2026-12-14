@@ -1,9 +1,16 @@
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
-import os,sys,json,subprocess,tempfile
+import os,sys,json,subprocess,tempfile,logging,time
 import numpy as np
 import pandas as pd
 ROOT=Path(__file__).parent
+WORKER_LOG=logging.getLogger('filmslate.workers')
+if not WORKER_LOG.handlers:
+    handler=logging.StreamHandler(sys.stdout)
+    handler.setFormatter(logging.Formatter('%(asctime)s %(levelname)s %(message)s'))
+    WORKER_LOG.addHandler(handler)
+WORKER_LOG.setLevel(logging.INFO)
+WORKER_LOG.propagate=False
 RAW_FIELDS={'Budget','budget_final_usd','Release Date','release_year','Runtime (mins)','omdb_runtime_min','Genres',
  'Production Companies','Production Countries','Spoken Languages','Origin Country','Original Language','Tagline','Homepage','Overview','Keywords',
  'Director','Top 5 Cast','Collection','omdb_released','omdb_rated','metacritic_score'}
@@ -13,8 +20,16 @@ def run_worker(script,environment,*args):
     target=ROOT/'environments'/environment
     if not (target/'ready.json').exists():raise RuntimeError('Run python setup.py before starting the app.')
     env=os.environ.copy();env.pop('PYTHONPATH',None)
-    result=subprocess.run([sys.executable,'-s',str(ROOT/script),str(target),*[str(a) for a in args]],
-        capture_output=True,text=True,env=env,timeout=900)
+    started=time.monotonic()
+    WORKER_LOG.info('worker_start script=%s environment=%s',script,environment)
+    try:
+        result=subprocess.run([sys.executable,'-s',str(ROOT/script),str(target),*[str(a) for a in args]],
+            capture_output=True,text=True,env=env,timeout=900)
+    except subprocess.TimeoutExpired:
+        WORKER_LOG.error('worker_timeout script=%s environment=%s',script,environment)
+        raise
+    WORKER_LOG.info('worker_finish script=%s environment=%s exit_code=%s elapsed_seconds=%.2f',
+                    script,environment,result.returncode,time.monotonic()-started)
     if result.returncode:raise RuntimeError(f'{script} failed:\n{result.stdout[-1000:]}\n{result.stderr[-6000:]}')
     return result.stdout
 

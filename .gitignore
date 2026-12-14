@@ -231,3 +231,4 @@ tmp/
 .env.*
 !.env.example
 secrets.toml
+deployment-verification.json

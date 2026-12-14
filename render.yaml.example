@@ -1,0 +1,18 @@
+# PAID CONFIGURATION EXAMPLE. Do not apply/sync before the owner approves cost.
+# Deliberately not named render.yaml: a repository push alone provisions nothing.
+# Pricing checked 2026-12-14: 1c-2g is $25/month compute, plus applicable usage/tax.
+services:
+  - type: web
+    name: filmslate-ai
+    runtime: docker
+    repo: https://github.com/dylan-hira/film-acquisition-slate-optimizer
+    branch: feature/render-docker
+    plan: 1c-2g
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /_stcore/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: PORT
+        value: "10000"

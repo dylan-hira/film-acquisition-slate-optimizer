@@ -1,5 +1,8 @@
 # FilmSlate application integration — December 14, 2026
 
+This records the original integration commit. Later Docker/Render preparation,
+costs, and its separate verification boundary are documented in `../app/DEPLOY.md`.
+
 ## Repository and preservation
 
 The existing repository is `dylan-hira/film-acquisition-slate-optimizer`.

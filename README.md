@@ -41,7 +41,7 @@ python launch.py
 
 The first run installs the UI and separate model dependency targets. Awards/risk uses scikit-learn 1.7.1; revenue uses 1.6.1. Do not combine those targets. The default local URL is http://127.0.0.1:8501. See [application instructions](app/README.md), [validation scope](app/VALIDATION.json), and [integration record](docs/FILMSLATE_INTEGRATION.md).
 
-The integration is prepared on a feature branch for review; it does not deploy an app or merge into `main`. Bundled inference data/models must remain in approved private storage and must not be published to a public repository without permission.
+The working integration has been merged into `main`. Docker/Render preparation is on `feature/render-docker`; it does not provision or deploy a paid service. See [deployment instructions and verification boundaries](app/DEPLOY.md). Bundled inference data/models must remain in approved private storage and must not be published to a public repository without permission.
 
 ## Team
 

@@ -1,0 +1,97 @@
+"""Drive the real browser against local Docker or an owner-authorized hosted URL.
+
+Uses bundled Cannes 2022, downloads its measured results, then uploads those same
+film IDs/titles as a slate and scores/optimizes again. Never invents film metadata.
+Needs development-only Playwright and an installed Chromium browser.
+"""
+import argparse
+import csv
+import io
+import json
+from pathlib import Path
+import time
+from urllib.parse import urlsplit
+from typing import Any
+
+from playwright.sync_api import sync_playwright
+
+
+def run(url, output, browser_executable=None):
+    parts = urlsplit(url)
+    if parts.scheme not in ['http', 'https'] or not parts.hostname or parts.username or parts.password or parts.query or parts.fragment:
+        raise ValueError('Provide a plain HTTP(S) app URL without embedded credentials.')
+    output.mkdir(parents=True, exist_ok=True)
+    start = time.monotonic()
+    result: dict[str, Any] = {'url': url, 'status': 'FAIL', 'checks': [], 'javascript_errors': []}
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True, **({'executable_path': browser_executable} if browser_executable else {}))
+        page = browser.new_page(viewport={'width': 1440, 'height': 1050}, device_scale_factor=1)
+        page.on('pageerror', lambda error: result['javascript_errors'].append(str(error)))
+        try:
+            page.goto(url, wait_until='domcontentloaded', timeout=120000)
+            page.get_by_role('combobox', name='Festival', exact=True).click(timeout=120000)
+            page.get_by_role('option', name='Cannes', exact=True).click()
+            year = page.get_by_role('combobox', name='Festival year', exact=True)
+            if year.input_value() != '2022':
+                year.click()
+                page.get_by_role('option', name='2022', exact=True).click()
+            page.get_by_role('button', name='Prepare features & run all three models', exact=True).click()
+            page.get_by_role('heading', name='2. Define the studio’s acquisition brief', exact=True).wait_for(timeout=240000)
+            page.get_by_text('Review all film predictions and coverage', exact=True).click()
+            with page.expect_download() as download:
+                page.get_by_role('button', name='Download predictions', exact=True).click()
+            predictions = output / 'predictions.csv'
+            download.value.save_as(str(predictions))
+            rows = list(csv.DictReader(predictions.open(encoding='utf-8-sig', newline='')))
+            assert len(rows) == 21 and sum(row['all_three_scored'].lower() == 'true' for row in rows) == 20
+            result['checks'].append('Included Cannes: 21 retained, 20 fully scored from real predictions')
+            page.get_by_role('button', name='Find optimal slate', exact=True).click()
+            page.get_by_role('heading', name='Compare your scenarios', exact=True).wait_for(timeout=120000)
+            for title in ['Triangle of Sadness', 'Stars at Noon', 'Forever Young']:
+                page.get_by_role('heading', name=title, exact=True).wait_for()
+            assert page.get_by_text('Box-office forecast', exact=True).count() == 3
+            page.get_by_text('Box-office forecast', exact=True).first.evaluate('(e) => e.scrollIntoView({block: "center"})')
+            page.screenshot(path=str(output / 'included-recommendation.png'))
+            result['checks'].append('Included Cannes: expected default three-film recommendation rendered')
+
+            # Exercise upload using only IDs, titles, and the already chosen festival/year.
+            uploaded = io.StringIO(newline='')
+            writer = csv.DictWriter(uploaded, fieldnames=['imdb_id', 'title', 'festival', 'year'])
+            writer.writeheader()
+            writer.writerows({key: row[key] for key in ['imdb_id', 'title', 'festival', 'year']} for row in rows)
+            page.get_by_text('Upload a slate', exact=True).click()
+            page.locator('input[type=file]').set_input_files({'name': 'cannes-2022.csv', 'mimeType': 'text/csv',
+                                                            'buffer': uploaded.getvalue().encode('utf-8')})
+            page.get_by_role('button', name='Prepare features & run all three models', exact=True).click()
+            page.get_by_role('heading', name='2. Define the studio’s acquisition brief', exact=True).wait_for(timeout=240000)
+            page.get_by_role('button', name='Find optimal slate', exact=True).click()
+            page.get_by_role('heading', name='Compare your scenarios', exact=True).wait_for(timeout=120000)
+            for title in ['Triangle of Sadness', 'Stars at Noon', 'Forever Young']:
+                page.get_by_role('heading', name=title, exact=True).wait_for()
+            assert page.get_by_text('Box-office forecast', exact=True).count() == 3
+            result['checks'].append('Uploaded Cannes IDs: real scoring and expected default optimization rendered')
+            page.set_viewport_size({'width': 390, 'height': 844})
+            page.get_by_role('heading', name='Hard requirements', exact=True).scroll_into_view_if_needed()
+            page.screenshot(path=str(output / 'mobile-requirements.png'))
+            assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1')
+            assert not result['javascript_errors'], result['javascript_errors']
+            result['checks'].append('Mobile 390×844: no page overflow; no JavaScript errors')
+            result['status'] = 'PASS'
+        except Exception as exc:
+            result['error'] = str(exc)
+            page.screenshot(path=str(output / 'failure.png'), full_page=True)
+            raise
+        finally:
+            result['elapsed_seconds'] = round(time.monotonic() - start, 2)
+            (output / 'report.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+            print(json.dumps(result, indent=2), flush=True)
+            browser.close()
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--url', required=True)
+    parser.add_argument('--output', type=Path, default=Path('app/validation_runs/hosted'))
+    parser.add_argument('--browser-executable')
+    args = parser.parse_args()
+    run(args.url, args.output, args.browser_executable)
