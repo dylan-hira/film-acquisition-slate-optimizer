@@ -39,5 +39,14 @@
     "Distribution",
     "Other costs"
   ],
-  "hosted_browser": "PENDING"
+  "hosted_update_note": "First updated-UI test reached the old hosted interface after push; Generate film forecasts was absent. Owner reboot requested. This failure does not establish a scoring failure in the new code.",
+  "hosted_browser": {
+    "url": "https://appapppy-fwkwwtyfb79xx9jxnays8y.streamlit.app/",
+    "status": "FAIL",
+    "checks": [],
+    "javascript_errors": [],
+    "startup_controls_ready_seconds": 5.22,
+    "error": "Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"iframe[src*=\\\"/~/+/\\\"]\").content_frame.get_by_role(\"button\", name=\"Generate film forecasts\", exact=True)\n",
+    "elapsed_seconds": 36.32
+  }
 }
