@@ -105,7 +105,16 @@ differences were zero for box office/risk and at floating-point precision for
 awards. Model hashes and the expected optimum were unchanged. See
 `../docs/validation/filmslate-community-cloud-cold-windows.json` for exact values.
 
-The real hosted URL is not verified yet. Existing historical overlap,
+The hosted browser workflow subsequently passed on the real Community Cloud URL:
+https://appapppy-fwkwwtyfb79xx9jxnays8y.streamlit.app/ . Included Cannes scoring,
+default optimization, uploaded Cannes IDs with rescoring/optimization, and mobile
+layout all passed with no JavaScript errors. Downloaded predictions match the
+local baseline with relative/absolute tolerances of 1e-12; all 21 row statuses
+match exactly. See
+`../docs/validation/filmslate-community-cloud-hosted.json`. Hosted memory,
+concurrent-user capacity, and a forced host rebuild/cold restart remain unmeasured.
+
+Existing historical overlap,
 full-corpus text leakage, missing metadata, and price-assumption limitations
 remain; execution checks do not establish predictive accuracy.
 

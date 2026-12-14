@@ -29,29 +29,34 @@ def run(url, output, browser_executable=None, startup_timeout_seconds=600):
         page.on('pageerror', lambda error: result['javascript_errors'].append(str(error)))
         try:
             page.goto(url, wait_until='domcontentloaded', timeout=120000)
-            page.get_by_role('combobox', name='Festival', exact=True).click(timeout=startup_timeout_seconds * 1000)
+            ui = page
+            if parts.hostname.endswith('.streamlit.app'):
+                # Community Cloud wraps the running app in a same-origin iframe.
+                page.locator('iframe[src*="/~/+/"]').wait_for(timeout=120000)
+                ui = page.frame_locator('iframe[src*="/~/+/"]')
+            ui.get_by_role('combobox', name='Festival', exact=True).click(timeout=startup_timeout_seconds * 1000)
             result['startup_controls_ready_seconds'] = round(time.monotonic() - start, 2)
-            page.get_by_role('option', name='Cannes', exact=True).click()
-            year = page.get_by_role('combobox', name='Festival year', exact=True)
+            ui.get_by_role('option', name='Cannes', exact=True).click()
+            year = ui.get_by_role('combobox', name='Festival year', exact=True)
             if year.input_value() != '2022':
                 year.click()
-                page.get_by_role('option', name='2022', exact=True).click()
-            page.get_by_role('button', name='Prepare features & run all three models', exact=True).click()
-            page.get_by_role('heading', name='2. Define the studio’s acquisition brief', exact=True).wait_for(timeout=240000)
-            page.get_by_text('Review all film predictions and coverage', exact=True).click()
+                ui.get_by_role('option', name='2022', exact=True).click()
+            ui.get_by_role('button', name='Prepare features & run all three models', exact=True).click()
+            ui.get_by_role('heading', name='2. Define the studio’s acquisition brief', exact=True).wait_for(timeout=240000)
+            ui.get_by_text('Review all film predictions and coverage', exact=True).click()
             with page.expect_download() as download:
-                page.get_by_role('button', name='Download predictions', exact=True).click()
+                ui.get_by_role('button', name='Download predictions', exact=True).click()
             predictions = output / 'predictions.csv'
             download.value.save_as(str(predictions))
             rows = list(csv.DictReader(predictions.open(encoding='utf-8-sig', newline='')))
             assert len(rows) == 21 and sum(row['all_three_scored'].lower() == 'true' for row in rows) == 20
             result['checks'].append('Included Cannes: 21 retained, 20 fully scored from real predictions')
-            page.get_by_role('button', name='Find optimal slate', exact=True).click()
-            page.get_by_role('heading', name='Compare your scenarios', exact=True).wait_for(timeout=120000)
+            ui.get_by_role('button', name='Find optimal slate', exact=True).click()
+            ui.get_by_role('heading', name='Compare your scenarios', exact=True).wait_for(timeout=120000)
             for title in ['Triangle of Sadness', 'Stars at Noon', 'Forever Young']:
-                page.get_by_role('heading', name=title, exact=True).wait_for()
-            assert page.get_by_text('Box-office forecast', exact=True).count() == 3
-            page.get_by_text('Box-office forecast', exact=True).first.evaluate('(e) => e.scrollIntoView({block: "center"})')
+                ui.get_by_role('heading', name=title, exact=True).wait_for()
+            assert ui.get_by_text('Box-office forecast', exact=True).count() == 3
+            ui.get_by_text('Box-office forecast', exact=True).first.evaluate('(e) => e.scrollIntoView({block: "center"})')
             page.screenshot(path=str(output / 'included-recommendation.png'))
             result['checks'].append('Included Cannes: expected default three-film recommendation rendered')
 
@@ -60,21 +65,21 @@ def run(url, output, browser_executable=None, startup_timeout_seconds=600):
             writer = csv.DictWriter(uploaded, fieldnames=['imdb_id', 'title', 'festival', 'year'])
             writer.writeheader()
             writer.writerows({key: row[key] for key in ['imdb_id', 'title', 'festival', 'year']} for row in rows)
-            page.get_by_text('Upload a slate', exact=True).click()
-            page.locator('input[type=file]').set_input_files({'name': 'cannes-2022.csv', 'mimeType': 'text/csv',
+            ui.get_by_text('Upload a slate', exact=True).click()
+            ui.locator('input[type=file]').set_input_files({'name': 'cannes-2022.csv', 'mimeType': 'text/csv',
                                                             'buffer': uploaded.getvalue().encode('utf-8')})
-            page.get_by_role('button', name='Prepare features & run all three models', exact=True).click()
-            page.get_by_role('heading', name='2. Define the studio’s acquisition brief', exact=True).wait_for(timeout=240000)
-            page.get_by_role('button', name='Find optimal slate', exact=True).click()
-            page.get_by_role('heading', name='Compare your scenarios', exact=True).wait_for(timeout=120000)
+            ui.get_by_role('button', name='Prepare features & run all three models', exact=True).click()
+            ui.get_by_role('heading', name='2. Define the studio’s acquisition brief', exact=True).wait_for(timeout=240000)
+            ui.get_by_role('button', name='Find optimal slate', exact=True).click()
+            ui.get_by_role('heading', name='Compare your scenarios', exact=True).wait_for(timeout=120000)
             for title in ['Triangle of Sadness', 'Stars at Noon', 'Forever Young']:
-                page.get_by_role('heading', name=title, exact=True).wait_for()
-            assert page.get_by_text('Box-office forecast', exact=True).count() == 3
+                ui.get_by_role('heading', name=title, exact=True).wait_for()
+            assert ui.get_by_text('Box-office forecast', exact=True).count() == 3
             result['checks'].append('Uploaded Cannes IDs: real scoring and expected default optimization rendered')
             page.set_viewport_size({'width': 390, 'height': 844})
-            page.get_by_role('heading', name='Hard requirements', exact=True).scroll_into_view_if_needed()
+            ui.get_by_role('heading', name='Hard requirements', exact=True).scroll_into_view_if_needed()
             page.screenshot(path=str(output / 'mobile-requirements.png'))
-            assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1')
+            assert ui.locator('html').evaluate('(element) => element.scrollWidth <= window.innerWidth + 1')
             assert not result['javascript_errors'], result['javascript_errors']
             result['checks'].append('Mobile 390×844: no page overflow; no JavaScript errors')
             result['status'] = 'PASS'

@@ -1,0 +1,30 @@
+{
+  "url": "https://appapppy-fwkwwtyfb79xx9jxnays8y.streamlit.app/",
+  "status": "PASS",
+  "checks": [
+    "Included Cannes: 21 retained, 20 fully scored from real predictions",
+    "Included Cannes: expected default three-film recommendation rendered",
+    "Uploaded Cannes IDs: real scoring and expected default optimization rendered",
+    "Mobile 390\u00d7844: no page overflow; no JavaScript errors"
+  ],
+  "javascript_errors": [],
+  "startup_controls_ready_seconds": 4.9,
+  "elapsed_seconds": 84.46,
+  "prediction_parity_with_local_baseline": {
+    "status": "PASS",
+    "rows": 21,
+    "max_absolute_differences": {
+      "predicted_box_office_2025_usd": 5.820766091346741e-11,
+      "nomination_probability": 9.71445146547012e-17,
+      "win_probability": 9.71445146547012e-17,
+      "underperformance_probability": 0.0
+    },
+    "status_columns": "All match"
+  },
+  "limitations": [
+    "Hosted memory and concurrent-user capacity not measured",
+    "Host rebuild/cold restart not independently exercised",
+    "Historical overlap and full-corpus text leakage remain",
+    "Acquisition prices are editable project assumptions"
+  ]
+}
