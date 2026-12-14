@@ -1,5 +1,5 @@
 from pathlib import Path
-import json,hashlib
+import json,hashlib,logging
 import numpy as np
 import pandas as pd
 import streamlit as st
@@ -63,7 +63,10 @@ if st.button('Generate film forecasts',type='primary',disabled=filtered.empty,ke
             result,logs=backend.score(filtered,festival,year)
         st.session_state['scored']=(key,result,logs)
         st.session_state.scenarios=[]
-    except Exception as exc:st.error(str(exc));st.stop()
+    except Exception:
+        logging.getLogger('filmslate.app').exception('Forecast generation failed')
+        st.error('We could not generate forecasts for this slate. Try again, or check that the uploaded film IDs and required information are complete.')
+        st.stop()
 if 'scored' not in st.session_state or st.session_state.scored[0]!=key:
     st.caption('Generate forecasts to set your acquisition requirements and build a recommended slate.');st.stop()
 _,result,logs=st.session_state.scored
@@ -78,8 +81,6 @@ preview=[c for c in ['title','feature_preparation','predicted_box_office_2025_us
 with st.expander('Review all film predictions and coverage'):
     st.dataframe(result[preview],hide_index=True,width='stretch',alt='Film predictions and preparation statuses, including incomplete rows')
     st.download_button('Download predictions',result.to_csv(index=False),'festival_predictions.csv','text/csv')
-with st.expander('Preparation and model verification logs'):
-    for name,log in logs.items():st.text(name);st.code(log,language='text')
 if not count:st.warning('No fully scored candidates. Resolve the preparation statuses above.');st.stop()
 # The feature file supplements historical inputs; new raw-film metadata is already in result.
 reference=reference_data()
@@ -94,7 +95,7 @@ st.caption('All spending is in 2025 USD. Acquisition fees are hypothetical scena
 genres=sorted(set().union(*pool.genres.map(opt.tokens)))
 language_options=sorted(pool.language.dropna().unique())
 names=dict(zip(pool.imdb_id,pool.title))
-defaults=dict(budget_m=10.,film_count=min(3,len(pool)),cost_basis='high',runtime_min=0,runtime_max=240,
+defaults=dict(budget_m=10.,film_count=min(3,len(pool)),runtime_min=0,runtime_max=240,
               genres=[],exclude_genres=[],languages=[],box_priority=3,awards_priority=3,risk_priority=3,
               awards_metric='nomination',include_ids=[],exclude_ids=[])
 # New slates can have different vocabularies and available film IDs.
@@ -105,10 +106,9 @@ for field,value in defaults.items():st.session_state.setdefault(field,value)
 
 with st.form('preferences'):
     st.subheader('Hard requirements')
-    a,b,c=st.columns(3)
+    a,b=st.columns(2)
     money=a.number_input('Acquisition budget ($M)',min_value=.01,step=.5,key='budget_m')
     number=b.number_input('Number of films',min_value=1,max_value=len(pool),step=1,key='film_count')
-    basis=c.selectbox('Budget price basis',['high','base'],format_func=lambda x:'Upper estimate' if x=='high' else 'Base estimate',key='cost_basis')
     a,b=st.columns(2)
     minruntime=a.number_input('Minimum runtime per film (minutes)',min_value=0,key='runtime_min')
     maxruntime=b.number_input('Maximum runtime per film (minutes)',min_value=1,key='runtime_max')
@@ -122,7 +122,8 @@ with st.form('preferences'):
     rw=a.slider('Box-office priority',0,5,key='box_priority');aw=b.slider('Awards priority',0,5,key='awards_priority');riskw=c.slider('Lower-risk priority',0,5,key='risk_priority')
     metric=st.selectbox('Awards measure',['nomination','win'],key='awards_metric')
     st.caption('Underperformance means box office below twice production budget. Prioritizing lower risk favors films with lower predicted underperformance probability; it does not impose a maximum risk.')
-    with st.expander('Additional requirements'):
+    with st.expander('Advanced customization'):
+        st.markdown('**Additional requirements**')
         excluded_genres=st.multiselect('Exclude any selected genre',genres,key='exclude_genres')
         riskcap=st.slider('Maximum average film underperformance probability',0.,1.,1.,.05)
         sharecap=st.slider('Maximum share of budget per film',.05,1.,1.,.05)
@@ -131,8 +132,10 @@ with st.form('preferences'):
         known=st.checkbox('Use reported production budgets only')
         include=st.multiselect('Must include films',list(names),format_func=lambda iid:str(names[iid]),key='include_ids')
         exclude=st.multiselect('Exclude films',list(names),format_func=lambda iid:str(names[iid]),key='exclude_ids')
-    with st.expander('Acquisition-price scenario'):
+        st.divider()
+        st.markdown('**Acquisition price assumptions**')
         st.caption('Base = a × production budget + b × predicted box office. Coefficients are editable assumptions, not estimated market rates. Range multipliers are not confidence bounds.')
+        st.caption('Budget checks, acquisition spend, and ROI use the upper acquisition estimate. Set Upper / base to 1 to use the base estimate. All estimates remain editable here.')
         a,b,c,d=st.columns(4)
         pa=a.number_input('a: budget coefficient',min_value=0.,value=.20,step=.05)
         pb=b.number_input('b: gross coefficient',min_value=0.,value=.05,step=.01)
@@ -146,7 +149,7 @@ with st.form('preferences'):
 if submitted:
     try:
         if quota=='None' and quota_n:raise ValueError('Choose a required genre or set its minimum count to zero.')
-        cfg=dict(budget=money*1e6,min_films=number,max_films=number,cost_basis=basis,genres=chosen_genres,
+        cfg=dict(budget=money*1e6,min_films=number,max_films=number,cost_basis='high',genres=chosen_genres,
             exclude_genres=excluded_genres,languages=languages,runtime_min=minruntime,runtime_max=maxruntime,use_runtime=True,
             priorities=[rw,aw,riskw],awards_metric=metric,max_mean_risk=riskcap,max_film_budget_share=sharecap,
             required_genre=None if quota=='None' else quota,required_genre_count=quota_n,
@@ -174,7 +177,7 @@ else:
     economics=acquisition_return(summary['total_box_office_forecast'],summary['budget_used'],**financial)
     st.caption('Recommended for your submitted requirements and priorities. Return estimates describe this slate; the optimizer does not maximize ROI or enforce your target return.')
     a,b,c=st.columns(3)
-    a.metric('Assumed acquisition spend',f"${summary['budget_used']/1e6:.2f}M",help='Uses the upper or base price estimate selected in your requirements.')
+    a.metric('Assumed acquisition spend',f"${summary['budget_used']/1e6:.2f}M",help='Uses the acquisition estimate saved with this scenario. New recommendations use the upper estimate from Advanced customization.')
     b.metric('Forecast box office',f"${summary['total_box_office_forecast']/1e6:.2f}M",help='Worldwide ticket sales in 2025 USD, before revenue sharing. This is not studio revenue.')
     c.metric('Forecast ROI (gross basis)',f"{economics['roi_percent']:+.1f}%",help='(Total forecast box office − acquisition cost) ÷ acquisition cost. Uses the submitted price basis. Revenue sharing and all other costs are excluded; this is not net studio ROI.')
     with st.container(border=True):
@@ -186,8 +189,8 @@ else:
             st.caption('The recommended slate costs more than this target spending limit. The target is a comparison and has not been imposed on the optimizer.')
         st.caption('Forecast ROI compares total ticket sales with acquisition cost. It excludes revenue sharing and all other costs, so it is not net studio ROI. Acquisition prices are editable project assumptions; the forecasts and return are not guaranteed.')
     st.caption(f"Assumed acquisition range: ${summary['low_spend']/1e6:.2f}–{summary['high_spend']/1e6:.2f}M. This is a price scenario, not a confidence interval or a market quote.")
-    if summary['high_spend']>cfg['budget']+.01:st.warning('The upper price scenario exceeds the budget. Use upper-price basis to constrain it.')
-    st.caption(f"Submitted brief: {cfg['min_films']} films · {cfg['runtime_min']}–{cfg['runtime_max']} minutes per film · ${cfg['budget']/1e6:.2f}M budget · {cfg['cost_basis']} price basis. Cards reflect this saved scenario, not unsubmitted edits above.")
+    if summary['high_spend']>cfg['budget']+.01:st.warning('The upper acquisition estimate for this saved scenario exceeds the budget. Adjust your assumptions in Advanced customization and find the slate again.')
+    st.caption(f"Submitted requirements: {cfg['min_films']} films · {cfg['runtime_min']}–{cfg['runtime_max']} minutes per film · ${cfg['budget']/1e6:.2f}M budget. Cards reflect this saved scenario, not unsubmitted edits above.")
     for _,film in selected.iterrows():
         with st.container(border=True):
             left,right=st.columns([2,1])
@@ -207,9 +210,6 @@ else:
                 c.metric('Underperformance',f'{film.underperformance_probability:.1%}')
                 st.caption('Underperformance means box office below twice production budget. It does not measure a loss on this acquisition.')
             if film.budget_is_estimated==1:st.caption('Price input includes an estimated production budget.')
-    with st.expander('Selection details and submitted settings'):
-        st.dataframe(selected,hide_index=True,width='stretch',alt='Selected films with prices, forecasts, and optimizer scores for the saved scenario')
-        st.json(dict(constraints=cfg,price_assumptions=prices,return_target=financial))
     st.caption('Film-level risk means box office below twice production budget. The mean is not portfolio loss probability. Costs and prediction uncertainty can change the selected slate.')
     st.download_button('Download selected slate',selected.to_csv(index=False),'optimal_slate.csv','text/csv')
     st.download_button('Download scenario settings',json.dumps({'constraints':cfg,'price_assumptions':prices,'summary':summary,'return_target':financial,'gross_based_return':economics},default=str,indent=2),'scenario.json','application/json')
@@ -225,7 +225,7 @@ else:
             'Forecast ROI, gross basis (%)':returns['roi_percent'],
             'Target return (%)':assumptions['target_percent'],
             'Target acquisition limit ($M)':returns['max_acquisition_spend']/1e6,
-            'Budget ($M)':scenario['cfg']['budget']/1e6,'Price basis':scenario['cfg']['cost_basis'],
+            'Budget ($M)':scenario['cfg']['budget']/1e6,
             'Runtime bounds':f"{scenario['cfg']['runtime_min']}–{scenario['cfg']['runtime_max']} min"})
     formats={column:st.column_config.NumberColumn(format='$%.2fM') for column in ['Acquisition spend ($M)','Forecast box office ($M)','Target acquisition limit ($M)','Budget ($M)']}
     formats['Forecast ROI, gross basis (%)']=st.column_config.NumberColumn(format='%.1f%%')

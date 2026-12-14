@@ -2,6 +2,13 @@
 
 ## Current executive interface update
 
+The latest layout removes on-page worker logs, raw settings tables/JSON, and the
+budget price-basis selector. **Advanced customization** combines additional
+requirements and acquisition-price assumptions. New submissions consistently use
+the upper estimate for budgeting, spending, and ROI; setting Upper / base to 1
+uses base prices. Existing saved scenarios retain their original settings.
+Server diagnostics remain available to the operator without appearing in the UI.
+
 The written-brief input and extraction/review controls have been removed. Set
 requirements manually; runtime validation, price assumptions, prediction assets,
 and the existing optimizer remain unchanged. Film cards emphasize acquisition

@@ -51,6 +51,10 @@ def run(url, output, browser_executable=None, startup_timeout_seconds=600):
             rows = list(csv.DictReader(predictions.open(encoding='utf-8-sig', newline='')))
             assert len(rows) == 21 and sum(row['all_three_scored'].lower() == 'true' for row in rows) == 20
             result['checks'].append('Included Cannes: 21 retained, 20 fully scored from real predictions')
+            assert ui.get_by_text('Preparation and model verification logs', exact=True).count() == 0
+            assert ui.get_by_role('combobox', name='Budget price basis', exact=True).count() == 0
+            assert ui.get_by_text('Advanced customization', exact=True).count() == 1
+            result['checks'].append('On-page logs and price-basis selector absent; one Advanced customization section available')
             assert ui.get_by_role('textbox', name='Describe the acquisition brief', exact=True).count() == 0
             ui.get_by_role('spinbutton', name='Target gross-based ROI (%)', exact=True).fill('25')
             ui.get_by_role('button', name='Find optimal slate', exact=True).click()

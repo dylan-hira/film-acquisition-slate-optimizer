@@ -1,5 +1,6 @@
 """Free Community Cloud entry point; renders the existing app unchanged."""
 import hashlib
+import logging
 import os
 from pathlib import Path
 import runpy
@@ -31,10 +32,9 @@ fingerprint = hashlib.sha256(
 ).hexdigest()
 try:
     ready_runtime(fingerprint)
-except Exception as exc:
-    st.error('FilmSlate setup did not complete. Open Manage app → Logs to inspect the setup error. No predictions have been generated.')
-    with st.expander('Setup details'):
-        st.exception(exc)
+except Exception:
+    logging.getLogger('filmslate.setup').exception('Cloud runtime setup failed')
+    st.error('FilmSlate is not ready yet. Please try again shortly. No predictions have been generated.')
     st.stop()
 
 runpy.run_path(str(APP / 'app.py'), run_name='__main__')

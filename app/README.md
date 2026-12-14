@@ -18,7 +18,13 @@ From the repository root, first run `cd app`. On Windows with Python 3.13 regist
 
 The interface follows three stages: **Choose and score a festival slate → Set your acquisition requirements → Review and compare recommended slates**. The written-brief interface has been removed. Manual requirements include minimum/maximum runtime together. Results lead with assumed acquisition spend, forecast box office, and gross-based forecast ROI. The latest five successful scenarios can be compared in the current session. See `UX_VALIDATION.md` for the current behavior and historical validation scope.
 
-**Forecast ROI (gross basis)** = (total forecast box office − acquisition spend) / acquisition spend. It uses the submitted base/upper acquisition price basis. It excludes revenue sharing and all other costs and is not net studio ROI. The optional return target shows a maximum hypothetical acquisition spend of forecast box office / (1 + target ROI); it does not change the optimizer's objective, enforce a return constraint, or guarantee a return. Saved scenarios and JSON downloads retain the submitted target and computed return.
+**Forecast ROI (gross basis)** = (total forecast box office − acquisition spend) / acquisition spend. It uses the acquisition spend saved with the scenario. It excludes revenue sharing and all other costs and is not net studio ROI. The optional return target shows a maximum hypothetical acquisition spend of forecast box office / (1 + target ROI); it does not change the optimizer's objective, enforce a return constraint, or guarantee a return. Saved scenarios and JSON downloads retain the submitted target and computed return.
+
+The interface hides worker logs and raw settings displays. **Advanced customization**
+groups additional film requirements and editable acquisition-price assumptions.
+There is no budget price-basis selector: new recommendations always use the upper
+acquisition estimate for budget checks, spend, and ROI. Set **Upper / base** to 1
+to use base prices. The underlying optimizer and price calculations are unchanged.
 
 1. Select an included festival/year/section, or upload a CSV/Excel slate.
 2. Click **Generate film forecasts**.

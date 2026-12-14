@@ -1,0 +1,32 @@
+{
+  "scope": "Simplified requirements and technical visibility; no accuracy claim",
+  "tests": {
+    "unit_tests": 17,
+    "status": "PASS"
+  },
+  "local_browser": {
+    "url": "http://127.0.0.1:8502",
+    "status": "PASS",
+    "checks": [
+      "Included Cannes: 21 retained, 20 fully scored from real predictions",
+      "Manual controls only; displayed gross-based ROI and 25% target spending match downloaded selected films",
+      "Included Cannes: expected default three-film recommendation rendered",
+      "Uploaded Cannes IDs: real scoring and expected default optimization rendered",
+      "Mobile 390x844: no page overflow; no JavaScript errors"
+    ],
+    "javascript_errors": [],
+    "startup_controls_ready_seconds": 1.95,
+    "gross_based_return": {
+      "forecast_box_office": 17885416.541040946,
+      "assumed_acquisition": 9729316.797953779,
+      "roi_percent": 83.83013846154661,
+      "target_percent": 25.0,
+      "target_acquisition_limit": 14308333.232832756
+    },
+    "elapsed_seconds": 26.47
+  },
+  "hosted_browser": "PENDING",
+  "budget_price_policy": "New scenarios use upper acquisition estimate; Upper / base = 1 uses base prices",
+  "model_weights_features_optimizer": "Unchanged",
+  "server_diagnostics": "Retained for operators; logs and raw technical settings removed from app UI"
+}

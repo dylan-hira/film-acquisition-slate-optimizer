@@ -190,5 +190,11 @@
     "roi_basis": "Forecast gross vs assumed acquisition cost; excludes revenue sharing and other costs",
     "text_brief_interface": "Removed; manual controls only",
     "target_return": "Display comparison only; optimizer unchanged"
+  },
+  "advanced_customization_2026_12_14": {
+    "report": "../docs/validation/filmslate-advanced-customization.json",
+    "local_browser": "PASS",
+    "unit_tests_passed": 17,
+    "hosted_browser": "PENDING"
   }
 }
