@@ -1,0 +1,16 @@
+.python/
+.venv/
+.venv-dev/
+environments/
+cache/
+__pycache__/
+*.log
+validation_runs/
+.streamlit/secrets.toml
+.env
+.env.*
+# Bundled inference assets are intentionally tracked for this integration.
+# Verify repository visibility before pushing; do not publish them publicly.
+uploads/
+temp/
+tmp/

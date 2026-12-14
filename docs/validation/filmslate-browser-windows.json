@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "desktop": [
+    1440,
+    1050
+  ],
+  "mobile": [
+    390,
+    844
+  ],
+  "page_errors": [],
+  "checks": [
+    "real browser WebSocket session",
+    "Cannes real prediction workers",
+    "extract does not apply",
+    "apply updates both bounds",
+    "optimization produces recommendation cards",
+    "mobile page has no horizontal overflow"
+  ]
+}

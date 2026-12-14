@@ -1,0 +1,155 @@
+{
+  "feature_parity": {
+    "columns": 120,
+    "films": 15170,
+    "status": "PASS"
+  },
+  "text_basis_recovery": {
+    "status": "PASS",
+    "max_absolute_difference": 2.3217539002473586e-14
+  },
+  "sundance_2021_preparation_worker": {
+    "rows": 39,
+    "existing": 10,
+    "rebuilt": 29,
+    "status": "PASS"
+  },
+  "model_weights": "unchanged",
+  "new_pinned_environment_end_to_end_scoring": {
+    "status": "PASS",
+    "scope": "Cannes 2022 all sections; local Windows Python 3.13.17 only",
+    "lineup_rows": 21,
+    "fully_scored": 20
+  },
+  "web_UI_execution": {
+    "status": "PASS",
+    "scope": "Local AppTest plus real Chromium desktop/mobile WebSocket flow: Cannes 2022 scoring, brief extraction/review/application, and recommendation display. Other browsers and all paths not established."
+  },
+  "inherited_development_claims": [
+    "feature_parity",
+    "sundance_2021_preparation_worker"
+  ],
+  "local_validation_2026_12_14": {
+    "report": "validation_runs/20261214T193028Z/report.json",
+    "text_basis_recovery": {
+      "source_hash": "0c29e8bdea2d0c5aa6d7c55ee0277a307badb5e1a73106d667168d64969983b8",
+      "rows": 15170,
+      "max_absolute_difference": 4.359013150434521e-14,
+      "limitation": "Original text features were fitted on the full corpus, including held-out years."
+    },
+    "revenue_saved_prediction_parity": {
+      "status": "PASS",
+      "films_checked": 1314,
+      "features": 178,
+      "max_absolute_log_difference": 3.552713678800501e-15
+    },
+    "optimization": {
+      "eligible": 20,
+      "excluded": 1,
+      "summary": {
+        "films": 3,
+        "low_spend": 3891726.7191815116,
+        "base_spend": 6486211.198635852,
+        "high_spend": 9729316.797953779,
+        "budget_used": 9729316.797953779,
+        "total_box_office_forecast": 17885416.541040946,
+        "sum_nomination_probabilities": 0.20519064939861398,
+        "sum_win_probabilities": 0.0763726258431749,
+        "mean_underperformance_probability": 0.5869431643625193,
+        "selection_score": 1.4819579494043964,
+        "eligible_after_filters": 20,
+        "solver_status": "optimal"
+      },
+      "titles": [
+        "Triangle of Sadness",
+        "Stars at Noon",
+        "Forever Young"
+      ],
+      "exhaustive_feasible_slates": 805,
+      "exhaustive_best_objective": 1.4819579494043964
+    },
+    "model_weights_unchanged": true,
+    "unscored": [
+      {
+        "title": "Nostalgia",
+        "imdb_id": "tt14034614",
+        "preparation_status": "needs_release_runtime_or_genres"
+      }
+    ],
+    "python_compilation_files": 13,
+    "limitations": [
+      "Historical training overlap remains",
+      "Full-corpus text-feature leakage remains",
+      "Acquisition-price coefficients are editable assumptions",
+      "No upload-path, other-festival, concurrency, Linux-host or real-browser verification",
+      "No remote repository or deployment; GitHub integration disabled by administrator"
+    ]
+  },
+  "ux_and_brief_2026_12_14": {
+    "status": "PASS",
+    "details": "UX_VALIDATION.md",
+    "cannes_regression": "validation_runs/20261214T195400Z/report.json",
+    "runtime_controls": "Adjacent main hard requirements; inclusive limits, equal bounds and reversed-bound rejection verified",
+    "automated_tests": {
+      "command": ".venv/Scripts/python.exe -m unittest test_brief_parser test_ux -v",
+      "tests": 11,
+      "status": "PASS"
+    },
+    "type_check": {
+      "tool": "ty",
+      "files": [
+        "app.py",
+        "brief_parser.py"
+      ],
+      "status": "PASS"
+    },
+    "running_HTTP_agent": "Scoring, runtime constraints, extraction, application, manual override and optimization PASS",
+    "browser": {
+      "status": "PASS",
+      "desktop": [
+        1440,
+        1050
+      ],
+      "mobile": [
+        390,
+        844
+      ],
+      "page_errors": [],
+      "checks": [
+        "real browser WebSocket session",
+        "Cannes real prediction workers",
+        "extract does not apply",
+        "apply updates both bounds",
+        "optimization produces recommendation cards",
+        "mobile page has no horizontal overflow"
+      ]
+    },
+    "brief_mode": "Constrained offline parser; no external API calls; no LLM credentials found at inspected standard locations",
+    "manual_without_LLM": "PASS",
+    "historical_and_price_limitations": "Preserved",
+    "hosting": "Paused; no repository or deployment created"
+  },
+  "repository_integration_2026_12_14": {
+    "status": "PASS",
+    "repository": "dylan-hira/film-acquisition-slate-optimizer",
+    "branch": "feature/filmslate-working-app",
+    "cannes_report": "../docs/validation/filmslate-cannes-2022-windows.json",
+    "asset_manifest": "../docs/validation/filmslate-asset-manifest.json",
+    "fresh_dependency_targets": true,
+    "http_health_url": "http://127.0.0.1:8502/_stcore/health",
+    "unittest_count": 11,
+    "unittest_status": "PASS",
+    "python_files_compiled": 16,
+    "ui_pip_check": "PASS",
+    "type_check": "PASS",
+    "saved_models_and_optimizer": "unchanged",
+    "Docker": "Not verified; no Dockerfile or available Docker command",
+    "browser_report": "../docs/validation/filmslate-browser-windows.json",
+    "remote_access": {
+      "private": true,
+      "push_permission": true,
+      "fetched_origin_main": "7e017879c50ba638788f4122a05c0853b39eadc3"
+    }
+  },
+  "validation_records_note": "Earlier entries describe standalone development runs; repository_integration_2026_12_14 records fresh integrated-checkout verification."
+}

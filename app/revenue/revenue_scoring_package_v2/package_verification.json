@@ -1,0 +1,15 @@
+{
+  "feature_checks": "PASS",
+  "test_feature_rows": 1314,
+  "features": 178,
+  "candidate_outcome_invariance": "PASS",
+  "batch_invariance": "PASS",
+  "year_and_identity_guards": "PASS",
+  "trained_weights_unchanged": "PASS",
+  "original_model_reload_verification": {
+    "status": "PASS",
+    "test_films": 1314,
+    "max_absolute_log_difference": 0.0
+  },
+  "new_python_wrapper_model_execution": "Pending full prediction-parity verification in Colab; CatBoost unavailable on this host."
+}
