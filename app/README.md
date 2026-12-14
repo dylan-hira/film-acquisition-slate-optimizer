@@ -1,6 +1,6 @@
 # FilmSlate: integrated prediction and optimization prototype
 
-The UI is a Streamlit web app with a Python backend. It uses the supplied trained models, not mock predictions. It runs locally in a browser; it is not deployed or publicly hosted.
+The UI is a Streamlit web app with a Python backend. It uses the supplied trained models, not mock predictions. It runs locally and on the free [Community Cloud deployment](https://appapppy-fwkwwtyfb79xx9jxnays8y.streamlit.app/).
 
 ## Start
 
@@ -16,10 +16,12 @@ From the repository root, first run `cd app`. On Windows with Python 3.13 regist
 
 ## Workflow
 
-The local interface now follows three stages: **Choose and score a festival slate → Define the studio’s acquisition brief → Review and compare recommended slates**. Minimum/maximum runtime sit together in the main requirements. The optional offline brief assistant extracts explicit settings for review and application; manual controls remain fully usable without an API connection. Successful recommendations can be compared across the last five submitted scenarios in the current session. See `UX_VALIDATION.md` for supported brief examples, review behavior, and the measured test scope. Hosting work is paused.
+The interface follows three stages: **Choose and score a festival slate → Set your acquisition requirements → Review and compare recommended slates**. The written-brief interface has been removed. Manual requirements include minimum/maximum runtime together. Results lead with assumed acquisition spend, forecast box office, and gross-based forecast ROI. The latest five successful scenarios can be compared in the current session. See `UX_VALIDATION.md` for the current behavior and historical validation scope.
+
+**Forecast ROI (gross basis)** = (total forecast box office − acquisition spend) / acquisition spend. It uses the submitted base/upper acquisition price basis. It excludes revenue sharing and all other costs and is not net studio ROI. The optional return target shows a maximum hypothetical acquisition spend of forecast box office / (1 + target ROI); it does not change the optimizer's objective, enforce a return constraint, or guarantee a return. Saved scenarios and JSON downloads retain the submitted target and computed return.
 
 1. Select an included festival/year/section, or upload a CSV/Excel slate.
-2. Click **Prepare features & run all three models**.
+2. Click **Generate film forecasts**.
 3. The backend resolves IDs, attaches available metadata, prepares features, runs the saved revenue/awards/risk models, and returns statuses for every lineup row.
 4. Review coverage, set studio requirements and priority weights, then select **Find optimal slate**.
 5. Download the scored lineup, selected slate and scenario settings.

@@ -1,0 +1,43 @@
+{
+  "scope": "Manual acquisition controls and gross-based ROI presentation; no predictive accuracy claim",
+  "unit_tests": 25,
+  "unit_tests_status": "PASS",
+  "local_browser": {
+    "url": "http://127.0.0.1:8502",
+    "status": "PASS",
+    "checks": [
+      "Included Cannes: 21 retained, 20 fully scored from real predictions",
+      "Manual controls only; displayed gross-based ROI and 25% target spending match downloaded selected films",
+      "Included Cannes: expected default three-film recommendation rendered",
+      "Uploaded Cannes IDs: real scoring and expected default optimization rendered",
+      "Mobile 390x844: no page overflow; no JavaScript errors"
+    ],
+    "javascript_errors": [],
+    "startup_controls_ready_seconds": 1.5,
+    "gross_based_return": {
+      "forecast_box_office": 17885416.541040946,
+      "assumed_acquisition": 9729316.797953779,
+      "roi_percent": 83.83013846154661,
+      "target_percent": 25.0,
+      "target_acquisition_limit": 14308333.232832756
+    },
+    "elapsed_seconds": 25.82
+  },
+  "preserved": [
+    "Saved model weights",
+    "Feature generation and text transforms",
+    "Isolated scikit-learn versions",
+    "Optimizer objective and constraints",
+    "Price assumption labels",
+    "Historical-data limitations"
+  ],
+  "roi_definition": "100 * (total forecast box office - assumed acquisition spend) / assumed acquisition spend",
+  "return_target": "Comparison only; acquisition limit = forecast / (1 + target_percent / 100)",
+  "exclusions": [
+    "Revenue sharing",
+    "Marketing",
+    "Distribution",
+    "Other costs"
+  ],
+  "hosted_browser": "PENDING"
+}

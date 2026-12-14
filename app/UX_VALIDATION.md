@@ -1,5 +1,29 @@
 # Local acquisition workflow update — December 14, 2026
 
+## Current executive interface update
+
+The written-brief input and extraction/review controls have been removed. Set
+requirements manually; runtime validation, price assumptions, prediction assets,
+and the existing optimizer remain unchanged. Film cards emphasize acquisition
+spend and forecast box office; award/risk probabilities remain expandable.
+
+The results headline gross-based forecast ROI: (forecast box office − assumed
+acquisition cost) / acquisition cost. This excludes revenue sharing and other
+costs, and does not represent net studio ROI. The selected price basis is used
+consistently in the displayed spend, ROI, comparison table, and JSON export.
+
+An editable target percentage produces the sentence "To target Y% gross-based
+return, spend no more than X on acquisitions" using X = forecast / (1 + Y/100).
+The target is saved per scenario but does not modify optimizer selection. Manual
+runtime and scenario tests continue using recorded real Cannes predictions.
+
+The original offline-parser implementation and its tests are retained as unused
+historical code; the application no longer imports or exposes the parser. Model
+text-feature generation is separate and remains required for inference.
+
+The sections below document the earlier interface and its validation at that
+time. Its text-brief controls and "hosting paused" status are superseded.
+
 Hosting work is paused. This update continues the existing app and changes its
 interface plus a new offline brief translator. Saved prediction models,
 `optimizer_core.py`, backend inference, and the two inference dependency targets

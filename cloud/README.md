@@ -119,8 +119,10 @@ full-corpus text leakage, missing metadata, and price-assumption limitations
 remain; execution checks do not establish predictive accuracy.
 
 There is no existing `cloud.py` file to replace. Use the explicit entry path
-`cloud/streamlit_app.py`. The language brief remains the offline parser; no paid
-natural-language client or API call is present, and no API secret is required.
+`cloud/streamlit_app.py`. The written-brief interface has been removed in favor
+of manual requirements. Results prioritize acquisition spend, forecast box
+office, and gross-based ROI. No paid natural-language client or API call is
+present, and no API secret is required. The model text transforms are preserved.
 
 ## Verify the actual hosted URL
 

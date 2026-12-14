@@ -26,42 +26,37 @@ def scored_app():
 
 
 class RuntimeUXTests(unittest.TestCase):
-    def test_brief_review_apply_edit_and_optimize(self):
+    def test_manual_controls_and_automatic_gross_roi(self):
         app = scored_app()
-        app.text_area(key='brief_text').set_value('3 films; budget $10M; runtime 90-120 minutes; prioritize awards').run()
-        app.button(key='extract_brief').click().run()
-        self.assertEqual(app.number_input(key='runtime_min').value, 0)
-        self.assertEqual(app.slider(key='awards_priority').value, 3)
-        self.assertEqual(len(app.session_state['scenarios']), 0)
-        app.button(key='apply_brief').click().run()
-        self.assertFalse(app.exception)
-        self.assertEqual(app.number_input(key='runtime_min').value, 90)
-        self.assertEqual(app.number_input(key='runtime_max').value, 120)
-        self.assertEqual(app.slider(key='awards_priority').value, 5)
-        self.assertEqual(len(app.session_state['scenarios']), 0)
-        # The final manual edit, not the parser's proposal, must reach the solver.
-        app.number_input(key='runtime_max').set_value(115)
+        self.assertEqual(len(app.text_area), 0)
         app.button(key='optimize').click().run()
-        self.assertFalse(app.error, [e.value for e in app.error])
-        self.assertEqual(app.session_state['scenarios'][-1]['cfg']['runtime_max'], 115)
-        self.assertTrue(app.session_state['scenarios'][-1]['selected'].runtime.between(90, 115).all())
+        self.assertFalse(app.exception)
+        self.assertFalse(app.error)
+        snapshot=app.session_state['scenarios'][-1]
+        summary=snapshot['summary']
+        expected=100*(summary['total_box_office_forecast']/summary['budget_used']-1)
+        self.assertEqual(app.metric[5].label, 'Forecast ROI (gross basis)')
+        self.assertEqual(app.metric[5].value, f'{expected:+.1f}%')
+        self.assertEqual(set(snapshot['selected'].title),
+                         {'Triangle of Sadness', 'Stars at Noon', 'Forever Young'})
 
-    def test_unresolved_acknowledgment_and_stale_draft(self):
+    def test_target_comparison_and_saved_scenarios(self):
         app = scored_app()
-        app.text_area(key='brief_text').set_value('runtime 90-120 minutes; family-friendly').run()
-        app.button(key='extract_brief').click().run()
-        self.assertTrue(app.button(key='apply_brief').disabled)
-        app.checkbox(key='brief_ack').check().run()
-        self.assertFalse(app.button(key='apply_brief').disabled)
-        app.text_area(key='brief_text').set_value('runtime 100-130 minutes').run()
-        self.assertTrue(app.button(key='apply_brief').disabled)
-        app.button(key='extract_brief').click().run()
-        app.button(key='apply_brief').click().run()
-        self.assertEqual(app.number_input(key='runtime_min').value, 100)
-        app.text_area(key='brief_text').set_value('runtime 150-100 minutes').run()
-        app.button(key='extract_brief').click().run()
-        self.assertTrue(app.button(key='apply_brief').disabled)
-        self.assertEqual(app.number_input(key='runtime_min').value, 100)
+        app.number_input(key='target_return').set_value(25.)
+        app.button(key='optimize').click().run()
+        self.assertFalse(app.exception)
+        self.assertFalse(app.error)
+        self.assertTrue(any('To target a **25% gross-based return**' in m.value for m in app.markdown))
+        original=app.session_state['scenarios'][-1]
+        self.assertEqual(original['financial'],dict(target_percent=25.))
+        app.number_input(key='target_return').set_value(50.)
+        app.button(key='optimize').click().run()
+        history=app.session_state['scenarios']
+        self.assertEqual(history[0]['financial']['target_percent'],25.)
+        self.assertEqual(history[1]['financial']['target_percent'],50.)
+        self.assertEqual(list(history[0]['selected'].imdb_id),list(history[1]['selected'].imdb_id))
+        app.selectbox(key='review_scenario').select(original['id']).run()
+        self.assertTrue(any('To target a **25% gross-based return**' in m.value for m in app.markdown))
 
     def test_runtime_bounds_and_snapshot_comparison(self):
         app = scored_app()

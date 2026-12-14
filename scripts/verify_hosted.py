@@ -41,8 +41,8 @@ def run(url, output, browser_executable=None, startup_timeout_seconds=600):
             if year.input_value() != '2022':
                 year.click()
                 ui.get_by_role('option', name='2022', exact=True).click()
-            ui.get_by_role('button', name='Prepare features & run all three models', exact=True).click()
-            ui.get_by_role('heading', name='2. Define the studio’s acquisition brief', exact=True).wait_for(timeout=240000)
+            ui.get_by_role('button', name='Generate film forecasts', exact=True).click()
+            ui.get_by_role('heading', name='2. Set your acquisition requirements', exact=True).wait_for(timeout=240000)
             ui.get_by_text('Review all film predictions and coverage', exact=True).click()
             with page.expect_download() as download:
                 ui.get_by_role('button', name='Download predictions', exact=True).click()
@@ -51,11 +51,27 @@ def run(url, output, browser_executable=None, startup_timeout_seconds=600):
             rows = list(csv.DictReader(predictions.open(encoding='utf-8-sig', newline='')))
             assert len(rows) == 21 and sum(row['all_three_scored'].lower() == 'true' for row in rows) == 20
             result['checks'].append('Included Cannes: 21 retained, 20 fully scored from real predictions')
+            assert ui.get_by_role('textbox', name='Describe the acquisition brief', exact=True).count() == 0
+            ui.get_by_role('spinbutton', name='Target gross-based ROI (%)', exact=True).fill('25')
             ui.get_by_role('button', name='Find optimal slate', exact=True).click()
             ui.get_by_role('heading', name='Compare your scenarios', exact=True).wait_for(timeout=120000)
             for title in ['Triangle of Sadness', 'Stars at Noon', 'Forever Young']:
                 ui.get_by_role('heading', name=title, exact=True).wait_for()
             assert ui.get_by_text('Box-office forecast', exact=True).count() == 3
+            with page.expect_download() as selected_download:
+                ui.get_by_role('button', name='Download selected slate', exact=True).click()
+            selected_csv = output / 'selected-slate.csv'
+            selected_download.value.save_as(str(selected_csv))
+            chosen = list(csv.DictReader(selected_csv.open(encoding='utf-8-sig', newline='')))
+            gross = sum(float(film['predicted_box_office_2025_usd']) for film in chosen)
+            spend = sum(float(film['acquisition_high_2025_usd']) for film in chosen)
+            roi = 100*(gross-spend)/spend
+            assert ui.get_by_text(f'{roi:+.1f}%', exact=True).count() == 1
+            target_limit = gross/1.25
+            assert ui.get_by_text(f'${target_limit:,.0f} on acquisitions', exact=False).count() >= 1
+            result['gross_based_return'] = dict(forecast_box_office=gross, assumed_acquisition=spend,
+                                                roi_percent=roi, target_percent=25., target_acquisition_limit=target_limit)
+            result['checks'].append('Manual controls only; displayed gross-based ROI and 25% target spending match downloaded selected films')
             ui.get_by_text('Box-office forecast', exact=True).first.evaluate('(e) => e.scrollIntoView({block: "center"})')
             page.screenshot(path=str(output / 'included-recommendation.png'))
             result['checks'].append('Included Cannes: expected default three-film recommendation rendered')
@@ -68,8 +84,8 @@ def run(url, output, browser_executable=None, startup_timeout_seconds=600):
             ui.get_by_text('Upload a slate', exact=True).click()
             ui.locator('input[type=file]').set_input_files({'name': 'cannes-2022.csv', 'mimeType': 'text/csv',
                                                             'buffer': uploaded.getvalue().encode('utf-8')})
-            ui.get_by_role('button', name='Prepare features & run all three models', exact=True).click()
-            ui.get_by_role('heading', name='2. Define the studio’s acquisition brief', exact=True).wait_for(timeout=240000)
+            ui.get_by_role('button', name='Generate film forecasts', exact=True).click()
+            ui.get_by_role('heading', name='2. Set your acquisition requirements', exact=True).wait_for(timeout=240000)
             ui.get_by_role('button', name='Find optimal slate', exact=True).click()
             ui.get_by_role('heading', name='Compare your scenarios', exact=True).wait_for(timeout=120000)
             for title in ['Triangle of Sadness', 'Stars at Noon', 'Forever Young']:
@@ -81,7 +97,7 @@ def run(url, output, browser_executable=None, startup_timeout_seconds=600):
             page.screenshot(path=str(output / 'mobile-requirements.png'))
             assert ui.locator('html').evaluate('(element) => element.scrollWidth <= window.innerWidth + 1')
             assert not result['javascript_errors'], result['javascript_errors']
-            result['checks'].append('Mobile 390×844: no page overflow; no JavaScript errors')
+            result['checks'].append('Mobile 390x844: no page overflow; no JavaScript errors')
             result['status'] = 'PASS'
         except Exception as exc:
             result['error'] = str(exc)

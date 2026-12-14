@@ -181,5 +181,14 @@
     "paid_api": "Disabled: offline parser only",
     "hosted_linux_run": "PASS: actual hosted browser workflow",
     "hosted_report": "../docs/validation/filmslate-community-cloud-hosted.json"
+  },
+  "executive_ux_2026_12_14": {
+    "report": "../docs/validation/filmslate-executive-ux.json",
+    "unit_tests_passed": 25,
+    "local_browser": "PASS",
+    "hosted_browser": "PENDING",
+    "roi_basis": "Forecast gross vs assumed acquisition cost; excludes revenue sharing and other costs",
+    "text_brief_interface": "Removed; manual controls only",
+    "target_return": "Display comparison only; optimizer unchanged"
   }
 }
